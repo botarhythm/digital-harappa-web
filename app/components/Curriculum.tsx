@@ -1,46 +1,108 @@
 export default function Curriculum() {
-    const phases = [
-        {
-            title: "Phase 1: Ignition",
-            date: "4/4 (Sat) @ Zushi",
-            desc: "自らのPCに環境を構築。基本的な操作方法を学んだうえで、その日のうちにプロトタイプを動かします。夜、時間がある方は焚火を囲んで「どのような世界を作りたいか」を語り合いましょう。",
-            color: "bg-pink-50 border-pink-200 text-pink-700"
-        },
-        {
-            title: "Phase 2: Vibe Coding",
-            date: "3 Weeks @ Online / Zushi-Boso",
-            desc: "日常業務の中で、AIを相棒にする習慣をインストールする。Discord上のコミュニティは、互いのコードではなく「試行錯誤のログ」を共有する実験場。逗子・南房総エリアのメンバーは、オフラインで集まるのもいいでしょう。",
-            color: "bg-violet-50 border-violet-200 text-violet-700"
-        },
-        {
-            title: "Phase 3: Deployment",
-            date: "5/9 (Sat) @ Minami Boso",
-            desc: "最終の成果発表の日。自らの成長を実感し新しい旅路が始まる。完成度は問わない。しかし、必ず「世の中に公開（デプロイ）」する。自らの手でURLを生み出した事実が、あなたのマインドセットを不可逆的に変える。",
-            color: "bg-teal-50 border-teal-200 text-teal-700"
-        }
-    ];
+  const phases = [
+    {
+      num: "01",
+      en: "Phase 01 — Ignition",
+      name: "点火",
+      when: "Day 1 · 逗子 (土)",
+      body: [
+        "自らのPCに環境を構築。基本的な操作方法を学んだうえで、その日のうちにプロトタイプを動かします。",
+        "夜、時間のある方は焚火を囲んで「どのような世界を作りたいか」を語り合いましょう。",
+      ],
+    },
+    {
+      num: "02",
+      en: "Phase 02 — Vibe Coding",
+      name: "習慣化",
+      when: "3 Weeks · Online + 拠点",
+      body: [
+        "日常業務の中で、AIを相棒にする習慣をインストールする。Discord上のコミュニティは、互いのコードではなく「試行錯誤のログ」を共有する実験場。",
+        "逗子・南房総エリアのメンバーは、オフラインで集まるのもいい。手を動かす者同士、勝手に火がつく。",
+      ],
+    },
+    {
+      num: "03",
+      en: "Phase 03 — Deployment",
+      name: "放つ",
+      when: "Final Day · 南房総 (土)",
+      body: [
+        "最終の成果発表の日。自らの成長を実感し、新しい旅路が始まる。完成度は問わない。しかし、必ず「世の中に公開（デプロイ）」する。",
+        "自らの手でURLを生み出した事実が、あなたのマインドセットを不可逆的に変える。",
+      ],
+    },
+  ];
 
-    return (
-        <section className="py-20 bg-white">
-            <div className="max-w-6xl mx-auto px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-sm font-bold text-gray-400 tracking-widest uppercase mb-4">Curriculum</h2>
-                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900">1 Month Sprint</h3>
-                    <p className="mt-4 text-xl text-gray-600">思考の速度で、モノを作る。</p>
-                </div>
+  return (
+    <section id="curriculum" style={{ background: "var(--paper)", padding: "140px 0" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+        <div style={{ marginBottom: 64, maxWidth: 760 }}>
+          <div style={{
+            fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
+            color: "var(--terracotta)", letterSpacing: "0.1em", marginBottom: 12,
+            display: "flex", alignItems: "center", gap: 12,
+          }}>
+            <span style={{ width: 24, height: 1, background: "var(--terracotta)", display: "inline-block" }} />
+            03 / Curriculum
+          </div>
+          <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 20, color: "var(--sea)", marginBottom: 8 }}>
+            One Month Sprint.
+          </div>
+          <h2 style={{
+            fontFamily: "var(--font-serif)", fontWeight: 600,
+            fontSize: "clamp(30px, 3.6vw, 46px)", lineHeight: 1.3,
+            color: "var(--sea-deep)", margin: "0 0 24px", letterSpacing: "-0.01em",
+          }}>
+            思考の速度で、<br />モノを作る。
+          </h2>
+          <p style={{ fontSize: 17, lineHeight: 2, color: "var(--ink-soft)" }}>
+            1ヶ月、3つのフェーズ。点火し、走り続け、世に放つ。<br />
+            完成度は問わない。けれど必ず、自分の手でURLを生む。
+          </p>
+        </div>
 
-                <div className="grid md:grid-cols-3 gap-8">
-                    {phases.map((phase, index) => (
-                        <div key={index} className={`p-8 rounded-2xl border-2 ${phase.color} shadow-sm hover:shadow-md transition-shadow`}>
-                            <h4 className="text-xl font-bold mb-2">{phase.title}</h4>
-                            <p className="text-sm font-semibold opacity-75 mb-6">{phase.date}</p>
-                            <p className="text-base leading-relaxed opacity-90">
-                                {phase.desc}
-                            </p>
-                        </div>
-                    ))}
-                </div>
+        <div style={{ position: "relative" }}>
+          <div style={{
+            position: "absolute",
+            top: 18, left: 14, bottom: 18, width: 1,
+            background: "repeating-linear-gradient(180deg, var(--line) 0, var(--line) 4px, transparent 4px, transparent 10px)",
+          }} />
+
+          {phases.map(({ num, en, name, when, body }, i, arr) => (
+            <div key={num} style={{
+              display: "grid",
+              gridTemplateColumns: "60px 1fr 1.4fr",
+              gap: 32,
+              padding: "40px 0",
+              borderBottom: i < arr.length - 1 ? "1px solid var(--line-soft)" : "none",
+              alignItems: "start",
+            }}>
+              <div style={{
+                position: "relative",
+                width: 32, height: 32, borderRadius: "50%",
+                background: "var(--paper)", border: "2px solid var(--sea-deep)",
+                display: "grid", placeItems: "center",
+                fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600,
+                color: "var(--sea-deep)", zIndex: 1,
+              }}>{num}</div>
+
+              <div>
+                <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 15, color: "var(--terracotta)", letterSpacing: "0.04em" }}>{en}</div>
+                <div style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 28, color: "var(--sea-deep)", margin: "4px 0 12px", lineHeight: 1.3 }}>{name}</div>
+                <span style={{
+                  display: "inline-flex", gap: 8, alignItems: "center",
+                  fontFamily: "var(--font-sans)", fontSize: 12, letterSpacing: "0.05em",
+                  color: "var(--ink-soft)", background: "var(--paper-deep)",
+                  padding: "6px 12px", borderRadius: 4,
+                }}>{when}</span>
+              </div>
+
+              <div style={{ fontSize: 15, lineHeight: 2, color: "var(--ink-soft)" }}>
+                {body.map((p, j) => <p key={j} style={{ margin: "0 0 12px" }}>{p}</p>)}
+              </div>
             </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

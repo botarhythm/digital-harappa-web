@@ -3,23 +3,29 @@ import Hero from "./components/Hero";
 import Context from "./components/Context";
 import Insight from "./components/Insight";
 import Curriculum from "./components/Curriculum";
-import Media from "./components/Media";
+import SceneStrip from "./components/SceneStrip";
+import Works from "./components/Works";
+import Voices from "./components/Voices";
 import Guides from "./components/Guides";
+import Media from "./components/Media";
 import Entry from "./components/Entry";
 import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <div style={{ position: "relative", zIndex: 1 }}>
       <Header />
       <Hero />
       <Context />
       <Insight />
       <Curriculum />
-      <Media />
+      <SceneStrip />
+      <Works />
+      <Voices />
       <Guides />
+      <Media />
       <Entry />
       <Footer />
-    </main>
+    </div>
   );
 }

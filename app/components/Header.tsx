@@ -1,26 +1,80 @@
-import Image from 'next/image';
-import Link from 'next/link';
+"use client";
+import Link from "next/link";
 
 export default function Header() {
   return (
-    <header className="w-full py-4 px-6 md:px-12 flex items-center justify-between bg-white/90 backdrop-blur-sm fixed top-0 z-50 shadow-sm">
-      <div className="flex items-center gap-3 md:gap-4 overflow-hidden">
-        <h1 className="font-bold text-gray-900 whitespace-nowrap text-base xs:text-lg sm:text-xl md:text-2xl tracking-tight">
-          デジタル原っぱ大学 第0期
-        </h1>
-        <p className="hidden lg:block text-xs text-gray-500 font-medium tracking-wide border-l pl-4 border-gray-300 whitespace-nowrap">
-          Bridging the Gap between Vision and Reality.
-        </p>
-      </div>
-      <div className="hidden">
-        <Link
-          href="https://forms.gle/X2rSVQCG8nLJ7dis7"
-          target="_blank"
-          className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold py-2 px-4 rounded-full transition-colors"
-        >
-          エントリー
+    <nav style={{
+      position: "sticky",
+      top: 0,
+      zIndex: 50,
+      backdropFilter: "blur(12px)",
+      background: "rgba(245, 239, 228, 0.82)",
+      borderBottom: "1px solid var(--line-soft)",
+    }}>
+      <div style={{
+        maxWidth: 1240,
+        margin: "0 auto",
+        padding: "14px 32px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 24,
+      }}>
+        <Link href="#" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{
+            width: 32, height: 32, borderRadius: "50%",
+            background: "var(--sea-deep)", color: "var(--paper)",
+            display: "grid", placeItems: "center",
+            fontSize: 13,
+            fontFamily: "var(--font-display)",
+          }}>原</span>
+          <span style={{
+            fontFamily: "var(--font-display)",
+            fontStyle: "italic",
+            fontSize: 22,
+            color: "var(--sea-deep)",
+            letterSpacing: "0.02em",
+          }}>Digital Harappa</span>
+          <span style={{
+            fontFamily: "var(--font-serif)",
+            fontStyle: "normal",
+            fontSize: 14,
+            color: "var(--ink)",
+            borderLeft: "1px solid var(--line)",
+            paddingLeft: 12,
+            marginLeft: 4,
+          }}>デジタル原っぱ大学</span>
         </Link>
+
+        <div style={{
+          display: "flex",
+          gap: 28,
+          alignItems: "center",
+          fontFamily: "var(--font-sans)",
+          fontSize: 13,
+          color: "var(--ink-soft)",
+        }}>
+          {["#context", "#curriculum", "#works", "#voices", "#guides"].map((href, i) => {
+            const labels = ["Context", "Curriculum", "Works", "Voices", "Guides"];
+            return (
+              <Link key={href} href={href} style={{ textDecoration: "none", color: "var(--ink-soft)" }}>
+                {labels[i]}
+              </Link>
+            );
+          })}
+          <Link href="#apply" style={{
+            background: "var(--sea-deep)",
+            color: "var(--paper)",
+            padding: "8px 18px",
+            borderRadius: 999,
+            fontSize: 12,
+            letterSpacing: "0.04em",
+            textDecoration: "none",
+          }}>
+            第1期エントリー
+          </Link>
+        </div>
       </div>
-    </header>
+    </nav>
   );
 }
