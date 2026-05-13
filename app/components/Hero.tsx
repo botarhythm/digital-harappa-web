@@ -124,7 +124,7 @@ export default function Hero() {
               letterSpacing: "0.06em",
             }}>
               {[
-                { label: "NEXT COHORT", val: "第1期 / 2026.5.14-" },
+                { label: "NEXT COHORT", val: "第1期 / 2026.6.14-" },
                 { label: "FIELD", val: "逗子 × 南房総" },
                 { label: "DURATION", val: "1ヶ月 Sprint" },
               ].map(({ label, val }) => (
