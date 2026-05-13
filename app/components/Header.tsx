@@ -11,7 +11,7 @@ export default function Header() {
       background: "rgba(245, 239, 228, 0.82)",
       borderBottom: "1px solid var(--line-soft)",
     }}>
-      <div style={{
+      <div className="resp-container" style={{
         maxWidth: 1240,
         margin: "0 auto",
         padding: "14px 32px",
@@ -35,7 +35,7 @@ export default function Header() {
             color: "var(--sea-deep)",
             letterSpacing: "0.02em",
           }}>Digital Harappa</span>
-          <span style={{
+          <span className="resp-hide" style={{
             fontFamily: "var(--font-serif)",
             fontStyle: "normal",
             fontSize: 14,
@@ -57,7 +57,7 @@ export default function Header() {
           {["#context", "#curriculum", "#works", "#voices", "#guides"].map((href, i) => {
             const labels = ["Context", "Curriculum", "Works", "Voices", "Guides"];
             return (
-              <Link key={href} href={href} style={{ textDecoration: "none", color: "var(--ink-soft)" }}>
+              <Link key={href} href={href} className="resp-hide" style={{ textDecoration: "none", color: "var(--ink-soft)" }}>
                 {labels[i]}
               </Link>
             );

@@ -1,13 +1,13 @@
 export default function Insight() {
   return (
-    <section id="insight" style={{
+    <section id="insight" className="resp-section" style={{
       background: "var(--sea-deep)",
       color: "var(--paper)",
       padding: "140px 0",
       position: "relative",
       overflow: "hidden",
     }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 64, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)",
@@ -39,7 +39,7 @@ export default function Insight() {
           </h2>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
+        <div className="resp-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
           <div style={{ fontSize: 17, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)" }}>
             <p>あなたは既に、高い解像度で課題が見えているはずです。あとは「作る」だけ。</p>
             <p>これまではエンジニアに依頼するか、諦めるしかありませんでした。しかし、Vibe Coding（AIとの共創）の登場で、ルールは変わりました。</p>

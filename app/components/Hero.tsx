@@ -10,8 +10,8 @@ export default function Hero() {
       alignItems: "center",
       overflow: "hidden",
     }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", width: "100%", position: "relative", zIndex: 1 }}>
-        <div style={{
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", width: "100%", position: "relative", zIndex: 1 }}>
+        <div className="resp-grid" style={{
           display: "grid",
           gridTemplateColumns: "1.1fr 1fr",
           gap: 60,
@@ -19,7 +19,7 @@ export default function Hero() {
         }}>
           {/* Left: Text */}
           <div>
-            <div style={{
+            <div className="resp-nowrap" style={{
               fontFamily: "var(--font-display)",
               fontStyle: "italic",
               fontSize: 18,
@@ -34,7 +34,7 @@ export default function Hero() {
               Digital Harappa University · Cohort 01
             </div>
 
-            <div style={{
+            <div className="resp-nowrap" style={{
               fontFamily: "var(--font-display)",
               fontStyle: "italic",
               fontSize: 22,
@@ -136,8 +136,8 @@ export default function Hero() {
           </div>
 
           {/* Right: Image collage */}
-          <div style={{ position: "relative", aspectRatio: "4/5" }}>
-            <div style={{
+          <div className="resp-hero-photo" style={{ position: "relative", aspectRatio: "4/5" }}>
+            <div className="resp-hero-badge" style={{
               position: "absolute",
               top: -10, left: -20,
               width: 110, height: 110,
@@ -155,8 +155,8 @@ export default function Hero() {
               zIndex: 2,
             }}>
               <div>
-                <span style={{ fontSize: 32, display: "block", fontWeight: 600 }}>1st</span>
-                <span style={{ fontSize: 11, letterSpacing: "0.12em", fontStyle: "normal", fontFamily: "var(--font-sans)" }}>COHORT OPEN</span>
+                <span className="resp-hero-badge-num" style={{ fontSize: 32, display: "block", fontWeight: 600 }}>1st</span>
+                <span className="resp-hero-badge-sub" style={{ fontSize: 11, letterSpacing: "0.12em", fontStyle: "normal", fontFamily: "var(--font-sans)" }}>COHORT OPEN</span>
               </div>
             </div>
 
