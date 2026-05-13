@@ -184,8 +184,9 @@ export default function Entry() {
 
         {/* 締め切り */}
         <div style={{ marginBottom: 40 }}>
-          <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", letterSpacing: "0.1em", fontFamily: "var(--font-sans)", marginBottom: 6 }}>APPLICATION DEADLINE</div>
+          <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", letterSpacing: "0.1em", fontFamily: "var(--font-sans)", marginBottom: 6 }}>申し込み締め切り日</div>
           <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--paper)" }}>2026年5月31日（日）23:59</div>
+          <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", marginTop: 8 }}>※定員に達し次第締め切ります。</div>
         </div>
 
         <Link href="https://docs.google.com/forms/d/e/1FAIpQLSe_N2uFJUFDDP3bTSLfcROfxKXtFaWV4ip_nHlr4Qxq2BpPRA/viewform?usp=dialog" target="_blank" rel="noopener" style={{
