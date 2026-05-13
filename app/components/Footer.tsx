@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="resp-footer-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
           <div>
             <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 24, color: "var(--sea-deep)", marginBottom: 8 }}>
-              Digital Harappa University
+              Digital Harappa Daigaku
             </div>
             <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.8 }}>
               Bridging Vision and Reality.<br />
@@ -47,7 +47,7 @@ export default function Footer() {
           fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 12,
           color: "var(--ink-soft)", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
         }}>
-          <div>© 2026 Digital Harappa University. All rights reserved.</div>
+          <div>© 2026 Digital Harappa Daigaku. All rights reserved.</div>
           <div>Crafted between Zushi & Minami Boso.</div>
         </div>
       </div>

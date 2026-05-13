@@ -31,7 +31,7 @@ export default function Hero() {
               whiteSpace: "nowrap",
             }}>
               <span style={{ width: 36, height: 1, background: "var(--terracotta)", display: "inline-block", flexShrink: 0 }} />
-              Digital Harappa University · Cohort 01
+              Digital Harappa Daigaku · Cohort 01
             </div>
 
             <div className="resp-nowrap" style={{

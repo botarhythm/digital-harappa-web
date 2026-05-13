@@ -3,7 +3,7 @@ import Link from "next/link";
 const mediaItems = [
   { kind: "Concept Movie", title: "コンセプトムービー", en: "why we do this", arrow: "watch →", href: "https://www.youtube.com/embed/jKVpwjkDVzw" },
   { kind: "YouTube Channel", title: "デジタル原っぱ大学\nYouTubeチャンネル", en: "activity log & dialogues", arrow: "channel →", href: "https://youtube.com/channel/UCw6hUbyuco-Gnh1cck3_XDA" },
-  { kind: "Podcast", title: "デジタル原っぱ Podcast", en: "on Spotify", arrow: "listen →", href: "https://open.spotify.com/episode/2ynQFEtBOCfYoWJ9r9U8xD" },
+  { kind: "Podcast", title: "デジハラ Podcast", en: "on Spotify", arrow: "listen →", href: "https://open.spotify.com/episode/2ynQFEtBOCfYoWJ9r9U8xD" },
 ];
 
 export default function Media() {
@@ -27,7 +27,7 @@ export default function Media() {
           }}>
             発信もの。
           </h2>
-          <p style={{ fontSize: 17, lineHeight: 2, color: "var(--ink-soft)" }}>デジタル原っぱの活動やメッセージを、動画と音声でお届けします。</p>
+          <p style={{ fontSize: 17, lineHeight: 2, color: "var(--ink-soft)" }}>デジハラの活動やメッセージを、動画と音声でお届けします。</p>
         </div>
 
         <div className="resp-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
