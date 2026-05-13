@@ -1,107 +1,18 @@
-function BrowserMock({ title, lines }: { title: string; lines: React.ReactNode[] }) {
-  return (
-    <div style={{
-      width: "86%", height: "84%",
-      background: "#fff",
-      borderRadius: 4,
-      boxShadow: "0 12px 28px -10px rgba(23, 48, 64, 0.25)",
-      overflow: "hidden",
-      display: "flex", flexDirection: "column",
-    }}>
-      <div style={{
-        height: 18, background: "#ebe5d8",
-        display: "flex", alignItems: "center", gap: 4,
-        padding: "0 8px", flexShrink: 0,
-      }}>
-        {["#c4754a", "#d4a85c", "#8a9a6b"].map((c, i) => (
-          <span key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: c, opacity: 0.5 }} />
-        ))}
-      </div>
-      <div style={{
-        flex: 1, padding: 14, fontSize: 9, lineHeight: 1.5, color: "var(--ink)",
-        display: "flex", flexDirection: "column", gap: 6, overflow: "hidden",
-      }}>
-        <div style={{ fontWeight: 700, fontSize: 11, color: "var(--sea-deep)" }}>{title}</div>
-        {lines}
-      </div>
-    </div>
-  );
-}
-
-const Bar = ({ fill, color }: { fill?: boolean; color?: string }) => (
-  <div style={{ height: 4, background: fill ? (color || "var(--moss)") : "var(--paper-deep)", borderRadius: 2, width: fill ? (color === "var(--terracotta)" ? "40%" : "60%") : "100%" }} />
-);
-const Pill = ({ label }: { label: string }) => (
-  <span style={{ background: "var(--paper-deep)", padding: "2px 6px", borderRadius: 3, fontSize: 8 }}>{label}</span>
-);
+import Image from "next/image";
 
 const works = [
-  {
-    tag: "Daily tool", name: "Wave Check Mini", by: "by RYU · 逗子",
-    desc: "毎朝サーフィン前に欲しかった、自分のホームポイント専用の波予報ダッシュボード。気象APIをAIに繋いでもらい、自分が見たい指標だけ並べた。",
-    stack: ["Next.js", "API", "Cron"],
-    browser: { title: "朝の波情報ダッシュボード", lines: [
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="逗子" /><Pill label="5:42 AM" /></div>,
-      <Bar key="b1" fill />, <Bar key="b2" fill color="var(--terracotta)" />, <Bar key="b3" />,
-      <div key="txt" style={{ fontSize: 8, color: "#777" }}>本日の波高 0.8m / 風 N 2m/s</div>,
-    ]},
-  },
-  {
-    tag: "Internal app", name: "焙煎カルテ", by: "by かおる · 南房総",
-    desc: "コーヒー焙煎時の温度推移とテイスティングメモを、スマホからLINEで送るだけで蓄積。後からCSV出力もできる。現場のリアル業務がそのまま動いた。",
-    stack: ["LINE Bot", "GAS", "Sheets"],
-    browser: { title: "焙煎ログ Bot", lines: [
-      <div key="d1" style={{ fontSize: 8 }}>12/24 — Ethiopia / 中煎り</div>,
-      <Bar key="b1" fill />,
-      <div key="d2" style={{ fontSize: 8 }}>12/25 — Brazil / 深煎り</div>,
-      <Bar key="b2" fill color="var(--terracotta)" />,
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="+ 新規" /><Pill label="CSV出力" /></div>,
-    ]},
-  },
-  {
-    tag: "Family", name: "うちの本棚", by: "by JACK · 逗子",
-    desc: "家族みんなで一冊の読書ログを育てるアプリ。子どもがバーコードをかざすと自動で表紙が並ぶ。家庭の中に小さなデジタル文化が生まれた。",
-    stack: ["Vue", "Firebase", "OpenBD"],
-    browser: { title: "家族の本棚", lines: [
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="読了 12" /><Pill label="積読 8" /></div>,
-      <div key="d1" style={{ fontSize: 8 }}>📕 風の谷のナウシカ — papa</div>,
-      <div key="d2" style={{ fontSize: 8 }}>📗 もちもちの木 — 息子</div>,
-      <div key="d3" style={{ fontSize: 8 }}>📘 銀河鉄道の夜 — mama</div>,
-    ]},
-  },
-  {
-    tag: "Community", name: "味噌汁ローテ", by: "by ひげ · 南房総",
-    desc: "仲間内で「今夜の味噌汁」を順番に作って、レシピと写真を共有する小さなSNS。日常の中に共同体を仕込む装置。",
-    stack: ["Astro", "Supabase"],
-    browser: { title: "お味噌汁シェアハウス", lines: [
-      <div key="d1" style={{ fontSize: 8 }}>今夜の当番: ひげさん</div>,
-      <Bar key="b1" fill />,
-      <div key="d2" style={{ fontSize: 8 }}>具材: 大根 · 油揚げ · 三つ葉</div>,
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="参加4" /><Pill label="明日: ぽよのり" /></div>,
-    ]},
-  },
-  {
-    tag: "Kids", name: "じゆうけんきゅうくん", by: "by かいと (10) · 逗子",
-    desc: "「自由研究、毎年めんどくさい」から生まれた。仮説 → 観察 → 写真 → 結論を順番に書くだけのシンプルなWebアプリ。最年少受講者の作品。",
-    stack: ["HTML", "Claude"],
-    browser: { title: "小学生の自由研究 v0.1", lines: [
-      <div key="d1" style={{ fontSize: 8 }}>テーマ: 庭の蟻の行列</div>,
-      <Bar key="b1" fill color="var(--terracotta)" />,
-      <div key="d2" style={{ fontSize: 8 }}>📷 写真 14枚 / 観察 7日目</div>,
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="仮説" /><Pill label="記録" /></div>,
-    ]},
-  },
-  {
-    tag: "Local", name: "畑こよみ", by: "by まち · 南房総",
-    desc: "家庭菜園の作業ログ。AIに前年データを読ませて「今週やること」をプッシュ通知してくれる。アナログ農作業をデジタルが追走する小さな実装。",
-    stack: ["SvelteKit", "OpenAI"],
-    browser: { title: "畑のお手入れカレンダー", lines: [
-      <div key="pills" style={{ display: "flex", gap: 6 }}><Pill label="5月" /><Pill label="トマト · ナス" /></div>,
-      <div key="d1" style={{ fontSize: 8 }}>⚑ 来週: 追肥 / 雨除け</div>,
-      <Bar key="b1" fill />,
-      <div key="d2" style={{ fontSize: 8 }}>前年比 収量 +18%</div>,
-    ]},
-  },
+  { img: "/works/1.png",  landscape: false, tag: "physical, smart phone, playful, Antigravity",        name: "めんこスカウター",          by: "by シンジ",        desc: "スマートフォンのセンサーを活用。床の振動でめんこの強さを計測・記録するアプリ。強さはランキング形式で記録されるとともに、経年の変化も画像つきで保存できる。" },
+  { img: "/works/2.png",  landscape: true,  tag: "game, RPG, Antigravity",                             name: "antigravity-RPG",          by: "by かいと（10歳）", desc: "ダンジョン形式のロールプレイングゲーム。地下100階に囚われた仲間を救出するため、レベルを上げながらダンジョンの奥深くに侵入していく。魔法、アイテム製作、スキル成長など育成要素あり。" },
+  { img: "/works/3.png",  landscape: true,  tag: "AI, Antigravity",                                    name: "Advanced AI-partner",       by: "by かいと（10歳）", desc: "LLMのAPIを使わず、ルール・データテーブル・Web検索を組み合わせてAIらしい対話を実現。しりとりやじゃんけんも可能で、AIの仕組みそのものを問い直す意欲作。" },
+  { img: "/works/4.png",  landscape: false, tag: "Life tool, log, Claude Code",                        name: "Diet Tracker 食事帳",       by: "by なおこ",        desc: "ダイエットを実現するための記録アプリ。目標・体調・アレルギー情報から1日のカロリーと献立を提案。食事記録や常備食材管理も実装。" },
+  { img: "/works/5.png",  landscape: true,  tag: "Business tool, log, AI, Claude Code",               name: "対話からの文章作成ツール",  by: "by はまのり",      desc: "自身の著作物や過去の成果物をAIに読み込ませ、独自の文体と専門知識を反映したアウトプットを生成。単なる情報生成を超えたパーソナライズドAIアシスタント。" },
+  { img: "/works/6.png",  landscape: true,  tag: "web site, portfolio, Manus",                         name: "個人ポートフォリオサイト",  by: "by みほこ",        desc: "これまで存在しなかった本人のポートフォリオサイトを製作。サイト製作とあわせて、新しいパッケージプログラムを開発し、サイトに掲載。" },
+  { img: "/works/7.png",  landscape: false, tag: "AI, Claude Code, Antigravity",                      name: "ANOMI",                     by: "by まこりん",      desc: "36枚のオラクルカードの詩と解釈をRAGで学習。問いかけに応じてAIが独自の読みを生成し、対話を積み重ねることで持ち主の「第二の脳」へと育っていく。" },
+  { img: "/works/8.jpg",  landscape: false, tag: "game, story, Claude Code",                           name: "もう一つの人生を生きる",    by: "by カズミ",        desc: "紀元前30世紀から22世紀まで、好きな時代・国・境遇を選んでもう一つの人生を歩むシミュレーション。Claudeが毎月の出来事を物語として生成する。" },
+  { img: "/works/9.jpg",  landscape: false, tag: "Life tool, playful, Antigravity, Claude Code",      name: "POSITIVE SHOWER",           by: "by じぞー",        desc: "ボタンを押すだけで何でも100%肯定するポジティブな言葉のシャワーを浴びられるアプリ。精神的に疲れた時の自己肯定支援ツール。" },
+  { img: "/works/10.jpg", landscape: false, tag: "Life tool, log, Google calendar, Claude Code",      name: "ヨテイヌ",                  by: "by RYU",           desc: "テキストで入力した予定をAIが解析し、自動でGoogleカレンダーに登録。日程調整の手間をゼロにするスケジュール管理ツール。" },
+  { img: "/works/11.png", landscape: false, tag: "bot, website, sns, Antigravity",                    name: "般若心経生態系",            by: "by としたん",      desc: "般若心経をテーマに、ツンデレAIキャラ「アーン」が西洋哲学を交えて案内。おみくじ・音楽・SNS自動投稿など多彩な機能を搭載。" },
+  { img: "/works/12.png", landscape: true,  tag: "Business tool, Antigravity",                        name: "経費精算ツール",            by: "by ジャック",      desc: "複数法人・カードが混在する経費精算を自動化。カード明細とGoogleカレンダーを連携し、勘定科目ごとに仕分けて各社フォーマットのシートを自動生成。" },
 ];
 
 export default function Works() {
@@ -134,51 +45,44 @@ export default function Works() {
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 32,
+          gap: 24,
         }}>
           {works.map((w) => (
-            <div key={w.name} style={{
+            <div key={w.img} style={{
               background: "var(--paper)",
               border: "1px solid var(--line-soft)",
               overflow: "hidden",
-              display: "flex", flexDirection: "column",
+              display: "flex",
+              flexDirection: "column",
             }}>
-              {/* Screenshot area */}
               <div style={{
-                aspectRatio: "16/10",
-                background: "var(--paper-deep)",
-                position: "relative",
-                overflow: "hidden",
-                borderBottom: "1px solid var(--line-soft)",
+                position: "relative", aspectRatio: "3/4", overflow: "hidden",
+                background: w.landscape ? "var(--paper-deep)" : undefined,
+                display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                <div style={{
-                  position: "absolute", inset: 0,
-                  display: "grid", placeItems: "center",
-                  background: "linear-gradient(135deg, var(--paper) 0%, var(--paper-deep) 100%)",
-                }}>
-                  <BrowserMock title={w.browser.title} lines={w.browser.lines} />
-                </div>
+                <Image
+                  src={w.img}
+                  alt={w.name}
+                  fill
+                  unoptimized
+                  style={{
+                    objectFit: w.landscape ? "contain" : "cover",
+                    objectPosition: w.landscape ? "center" : "top",
+                  }}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
               </div>
-
-              {/* Info */}
-              <div style={{ padding: 24, flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
-                <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 13, color: "var(--terracotta)" }}>{w.tag}</div>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 19, color: "var(--sea-deep)", lineHeight: 1.4, margin: 0 }}>{w.name}</h3>
-                <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-soft)", letterSpacing: "0.04em" }}>{w.by}</div>
-                <p style={{ fontSize: 13, lineHeight: 1.85, color: "var(--ink-soft)", margin: "4px 0 0" }}>{w.desc}</p>
-                <div style={{
-                  display: "flex", gap: 6, flexWrap: "wrap",
-                  marginTop: "auto", paddingTop: 14,
-                  borderTop: "1px dashed var(--line-soft)",
-                }}>
-                  {w.stack.map((s) => (
-                    <span key={s} style={{
-                      fontFamily: "var(--font-mono)", fontSize: 10,
-                      color: "var(--moss)", background: "rgba(90, 107, 63, 0.08)",
-                      padding: "3px 8px", borderRadius: 3,
-                    }}>{s}</span>
-                  ))}
-                </div>
+              <div style={{ padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: 6 }}>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 18, color: "var(--sea-deep)", lineHeight: 1.4, margin: 0 }}>{w.name}</h3>
+                {w.by && (
+                  <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-soft)", letterSpacing: "0.04em" }}>{w.by}</div>
+                )}
+                {w.desc && (
+                  <p style={{ fontSize: 13, lineHeight: 1.85, color: "var(--ink-soft)", margin: "4px 0 0" }}>{w.desc}</p>
+                )}
+                {w.tag && (
+                  <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 11, color: "var(--terracotta)", marginTop: 8 }}>{w.tag}</div>
+                )}
               </div>
             </div>
           ))}

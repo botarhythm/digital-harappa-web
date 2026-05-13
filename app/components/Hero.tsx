@@ -48,19 +48,20 @@ export default function Hero() {
             <h1 style={{
               fontFamily: "var(--font-serif)",
               fontWeight: 600,
-              fontSize: "clamp(38px, 5.6vw, 76px)",
-              lineHeight: 1.18,
+              fontSize: "clamp(28px, 4vw, 54px)",
+              lineHeight: 1.3,
               letterSpacing: "-0.01em",
               margin: "0 0 28px",
               color: "var(--sea-deep)",
               wordBreak: "keep-all",
               overflowWrap: "anywhere",
             }}>
-              「思考」と「実装」の距離を、<span style={{ position: "relative", display: "inline-block" }}>
+              「思考」と「実装」の<br />
+              距離を<span style={{ position: "relative", display: "inline-block" }}>
                 ゼロにする
                 <span style={{
                   position: "absolute",
-                  left: -2, right: -2, bottom: 6, height: 14,
+                  left: -2, right: -2, bottom: 4, height: 12,
                   background: "var(--terracotta)",
                   opacity: 0.22,
                   zIndex: -1,
