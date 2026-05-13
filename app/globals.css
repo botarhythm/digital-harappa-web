@@ -86,6 +86,10 @@ body::before {
   .resp-curriculum { grid-template-columns: 32px 1fr !important; gap: 16px !important; }
   .resp-curriculum-body { grid-column: 2 !important; margin-top: 16px !important; }
 
+  /* Header: shrink logo text and entry button on mobile */
+  .resp-logo-text  { font-size: 15px !important; }
+  .resp-entry-btn  { padding: 7px 12px !important; font-size: 11px !important; }
+
   /* Hero collage: shrink and reposition floating decorative badge */
   .resp-hero-photo { aspect-ratio: 4/3 !important; max-width: 100%; }
   .resp-hero-badge { width: 80px !important; height: 80px !important; top: auto !important; bottom: 50px !important; left: 8px !important; }

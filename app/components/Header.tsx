@@ -4,11 +4,13 @@ import Link from "next/link";
 export default function Header() {
   return (
     <nav style={{
-      position: "sticky",
+      position: "fixed",
       top: 0,
+      left: 0,
+      right: 0,
       zIndex: 50,
       backdropFilter: "blur(12px)",
-      background: "rgba(245, 239, 228, 0.82)",
+      background: "rgba(245, 239, 228, 0.92)",
       borderBottom: "1px solid var(--line-soft)",
     }}>
       <div className="resp-container" style={{
@@ -28,12 +30,13 @@ export default function Header() {
             fontSize: 13,
             fontFamily: "var(--font-display)",
           }}>原</span>
-          <span style={{
+          <span className="resp-logo-text" style={{
             fontFamily: "var(--font-display)",
             fontStyle: "italic",
             fontSize: 22,
             color: "var(--sea-deep)",
             letterSpacing: "0.02em",
+            whiteSpace: "nowrap",
           }}>Digital Harappa Univ.</span>
           <span className="resp-hide" style={{
             fontFamily: "var(--font-serif)",
@@ -62,7 +65,7 @@ export default function Header() {
               </Link>
             );
           })}
-          <Link href="#apply" style={{
+          <Link href="#apply" className="resp-entry-btn" style={{
             background: "var(--sea-deep)",
             color: "var(--paper)",
             padding: "8px 18px",
@@ -70,6 +73,8 @@ export default function Header() {
             fontSize: 12,
             letterSpacing: "0.04em",
             textDecoration: "none",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
           }}>
             第1期エントリー
           </Link>
