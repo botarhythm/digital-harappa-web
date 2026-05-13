@@ -77,33 +77,39 @@ export default function Context() {
             </div>
           </div>
 
-          {/* Right: Map visual */}
-          <div style={{ position: "relative", aspectRatio: "1", background: "var(--sea-deep)", overflow: "hidden" }}>
-            <div style={{
-              position: "absolute", inset: 0,
-              backgroundImage: "url('/images/photo-discussion.jpg')",
-              backgroundSize: "cover", backgroundPosition: "center",
-              opacity: 0.92,
-            }} />
-            <div style={{
-              position: "absolute", inset: 0,
-              background: "linear-gradient(180deg, transparent 50%, rgba(23, 48, 64, 0.55) 100%)",
-            }} />
-            <div style={{
-              position: "absolute", top: "30%", left: "18%",
-              width: "60%", height: 1,
-              background: "repeating-linear-gradient(90deg, rgba(245,239,228,0.7) 0, rgba(245,239,228,0.7) 4px, transparent 4px, transparent 10px)",
-              transform: "rotate(20deg)", zIndex: 1,
-            }} />
-            <div style={{ position: "absolute", zIndex: 2, top: "18%", left: "12%", color: "var(--paper)", fontFamily: "var(--font-display)", fontStyle: "italic" }}>
-              <div style={{ width: 12, height: 12, borderRadius: "50%", background: "var(--terracotta)", boxShadow: "0 0 0 6px rgba(196, 117, 74, 0.25)", marginBottom: 10 }} />
-              <div style={{ fontSize: 22 }}>Zushi</div>
-              <div style={{ fontSize: 11, opacity: 0.7, letterSpacing: "0.1em", fontFamily: "var(--font-mono)", fontStyle: "normal" }}>35.297°N · 139.585°E</div>
+          {/* Right: Two location photos */}
+          <div style={{ display: "flex", gap: 12, alignItems: "stretch" }}>
+            <div style={{ flex: 1, position: "relative", aspectRatio: "2/3", overflow: "hidden", background: "var(--sea-deep)" }}>
+              <div style={{
+                position: "absolute", inset: 0,
+                backgroundImage: "url('/images/photo-discussion.jpg')",
+                backgroundSize: "cover", backgroundPosition: "center",
+              }} />
+              <div style={{
+                position: "absolute", inset: 0,
+                background: "linear-gradient(180deg, transparent 55%, rgba(23, 48, 64, 0.6) 100%)",
+              }} />
+              <div style={{
+                position: "absolute", bottom: 16, left: 16, zIndex: 2,
+                fontFamily: "var(--font-display)", fontStyle: "italic",
+                fontSize: 22, color: "var(--paper)",
+              }}>Zushi</div>
             </div>
-            <div style={{ position: "absolute", zIndex: 2, bottom: "22%", right: "14%", color: "var(--paper)", fontFamily: "var(--font-display)", fontStyle: "italic" }}>
-              <div style={{ width: 12, height: 12, borderRadius: "50%", background: "var(--terracotta)", boxShadow: "0 0 0 6px rgba(196, 117, 74, 0.25)", marginBottom: 10 }} />
-              <div style={{ fontSize: 22 }}>Minami Boso</div>
-              <div style={{ fontSize: 11, opacity: 0.7, letterSpacing: "0.1em", fontFamily: "var(--font-mono)", fontStyle: "normal" }}>34.999°N · 139.838°E</div>
+            <div style={{ flex: 1, position: "relative", aspectRatio: "2/3", overflow: "hidden", background: "var(--sea-deep)" }}>
+              <div style={{
+                position: "absolute", inset: 0,
+                backgroundImage: "url('/images/DSC_0705.JPG')",
+                backgroundSize: "cover", backgroundPosition: "center",
+              }} />
+              <div style={{
+                position: "absolute", inset: 0,
+                background: "linear-gradient(180deg, transparent 55%, rgba(23, 48, 64, 0.6) 100%)",
+              }} />
+              <div style={{
+                position: "absolute", bottom: 16, left: 16, zIndex: 2,
+                fontFamily: "var(--font-display)", fontStyle: "italic",
+                fontSize: 22, color: "var(--paper)",
+              }}>Minamibousou</div>
             </div>
           </div>
         </div>

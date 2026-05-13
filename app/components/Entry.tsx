@@ -185,7 +185,7 @@ export default function Entry() {
           <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--paper)" }}>2026年5月31日（日）23:59</div>
         </div>
 
-        <Link href="https://forms.gle/NyhPPVYhdAuSDBEa6" target="_blank" rel="noopener" style={{
+        <Link href="https://docs.google.com/forms/d/e/1FAIpQLSe_N2uFJUFDDP3bTSLfcROfxKXtFaWV4ip_nHlr4Qxq2BpPRA/viewform?usp=dialog" target="_blank" rel="noopener" style={{
           display: "inline-flex", alignItems: "center", gap: 10,
           padding: "18px 36px",
           background: "var(--terracotta)", color: "var(--paper)",

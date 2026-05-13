@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const guides = [
   {
@@ -10,6 +11,11 @@ const guides = [
     msg: "「想像を具現化する喜びを、一緒に。」\n\n僕は非エンジニアです。「私はエンジニアではありません」──今はもう必要ないかもしれませんが、AIに向かってこのプロンプトを何度入力したことでしょうか。\n\n大工の腕前がなくたってDIYで小屋を造れるように。プロサーファーでなくたって、限られた時間で心から波乗りを楽しめるように。エンジニアでなくたって、自分の手でアプリを開発できる時代です。\n\nAIは既にインフラとして私たちの社会基盤となっています。どこかブラックボックスに感じるその技術をぐっと手元に引き寄せて、想像を具現化する喜びを一緒に楽しみましょう！",
     photo: "/images/nobuaki_motozawa.jpg",
     badge: "@ Minami Boso",
+    links: [
+      { label: "Web", href: "https://botarhythm.com/" },
+      { label: "Instagram", href: "https://www.instagram.com/botarhythm/" },
+      { label: "Note", href: "https://note.com/botarhythm" },
+    ],
   },
   {
     nameEn: "Akira Tsukakoshi",
@@ -21,6 +27,11 @@ const guides = [
     photo: "/images/83282432bdcaa2c8.jpg",
     photoPosition: "center 75%",
     badge: "@ Zushi",
+    links: [
+      { label: "Web", href: "https://harappa-daigaku.jp/" },
+      { label: "Instagram", href: "https://www.instagram.com/harappa_daigaku/" },
+      { label: "Note", href: "https://note.com/harappa_gakucho" },
+    ],
   },
 ];
 
@@ -82,7 +93,16 @@ export default function Guides() {
                 borderLeft: "2px solid var(--terracotta)", paddingLeft: 18,
                 whiteSpace: "pre-line",
               }}>{g.tagline}</p>
-              <p style={{ fontSize: 15, lineHeight: 2, color: "var(--ink-soft)", margin: "0 0 24px" }}>{g.bio}</p>
+              <p style={{ fontSize: 15, lineHeight: 2, color: "var(--ink-soft)", margin: "0 0 16px" }}>{g.bio}</p>
+              <div style={{ display: "flex", gap: 16, marginBottom: 24 }}>
+                {g.links.map(({ label, href }) => (
+                  <Link key={label} href={href} target="_blank" rel="noopener" style={{
+                    fontFamily: "var(--font-sans)", fontSize: 12, letterSpacing: "0.06em",
+                    color: "var(--ink-soft)", textDecoration: "none",
+                    borderBottom: "1px solid var(--line)", paddingBottom: 1,
+                  }}>{label}</Link>
+                ))}
+              </div>
               <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14, color: "var(--terracotta)", marginBottom: 8 }}>— Message to Cohort 01</div>
               <p style={{
                 fontSize: 14, lineHeight: 2, color: "var(--ink-soft)",

@@ -2,8 +2,7 @@ import Image from "next/image";
 
 const works = [
   { img: "/works/1.png",  landscape: false, tag: "physical, smart phone, playful, Antigravity",        name: "めんこスカウター",          by: "by シンジ",        desc: "スマートフォンのセンサーを活用。床の振動でめんこの強さを計測・記録するアプリ。強さはランキング形式で記録されるとともに、経年の変化も画像つきで保存できる。" },
-  { img: "/works/2.png",  landscape: true,  tag: "game, RPG, Antigravity",                             name: "antigravity-RPG",          by: "by かいと（10歳）", desc: "ダンジョン形式のロールプレイングゲーム。地下100階に囚われた仲間を救出するため、レベルを上げながらダンジョンの奥深くに侵入していく。魔法、アイテム製作、スキル成長など育成要素あり。" },
-  { img: "/works/3.png",  landscape: true,  tag: "AI, Antigravity",                                    name: "Advanced AI-partner",       by: "by かいと（10歳）", desc: "LLMのAPIを使わず、ルール・データテーブル・Web検索を組み合わせてAIらしい対話を実現。しりとりやじゃんけんも可能で、AIの仕組みそのものを問い直す意欲作。" },
+{ img: "/works/3.png",  landscape: true,  tag: "AI, Antigravity",                                    name: "Advanced AI-partner",       by: "by かいと（10歳）", desc: "LLMのAPIを使わず、ルール・データテーブル・Web検索を組み合わせてAIらしい対話を実現。しりとりやじゃんけんも可能で、AIの仕組みそのものを問い直す意欲作。" },
   { img: "/works/4.png",  landscape: false, tag: "Life tool, log, Claude Code",                        name: "Diet Tracker 食事帳",       by: "by なおこ",        desc: "ダイエットを実現するための記録アプリ。目標・体調・アレルギー情報から1日のカロリーと献立を提案。食事記録や常備食材管理も実装。" },
   { img: "/works/5.png",  landscape: true,  tag: "Business tool, log, AI, Claude Code",               name: "対話からの文章作成ツール",  by: "by はまのり",      desc: "自身の著作物や過去の成果物をAIに読み込ませ、独自の文体と専門知識を反映したアウトプットを生成。単なる情報生成を超えたパーソナライズドAIアシスタント。" },
   { img: "/works/6.png",  landscape: true,  tag: "web site, portfolio, Manus",                         name: "個人ポートフォリオサイト",  by: "by みほこ",        desc: "これまで存在しなかった本人のポートフォリオサイトを製作。サイト製作とあわせて、新しいパッケージプログラムを開発し、サイトに掲載。" },
@@ -13,7 +12,7 @@ const works = [
   { img: "/works/10.jpg", landscape: false, tag: "Life tool, log, Google calendar, Claude Code",      name: "ヨテイヌ",                  by: "by RYU",           desc: "テキストで入力した予定をAIが解析し、自動でGoogleカレンダーに登録。日程調整の手間をゼロにするスケジュール管理ツール。" },
   { img: "/works/11.png", landscape: false, tag: "bot, website, sns, Antigravity",                    name: "般若心経生態系",            by: "by としたん",      desc: "般若心経をテーマに、ツンデレAIキャラ「アーン」が西洋哲学を交えて案内。おみくじ・音楽・SNS自動投稿など多彩な機能を搭載。" },
   { img: "/works/12.png", landscape: true,  tag: "Business tool, Antigravity",                        name: "経費精算ツール",            by: "by ジャック",      desc: "複数法人・カードが混在する経費精算を自動化。カード明細とGoogleカレンダーを連携し、勘定科目ごとに仕分けて各社フォーマットのシートを自動生成。" },
-  { img: "/images/bouningen.png", landscape: true, tag: "game, action",                              name: "逃げろ！棒人間",            by: "by たつさん（50代・会社員）", desc: "お子様と一緒にAIとの要件定義に取り組みながらバイブコーディングで作成した鬼ごっこ的ゲーム。色付きの棒人間たちが、隠れたりアイテムを駆使したりして、鬼から逃げ切るアクションゲーム。" },
+  { img: "/images/bouningen.png", landscape: true, tag: "game, action",                              name: "逃げろ！棒人間",            by: "by たつさん", desc: "お子様と一緒にAIとの要件定義に取り組みながらバイブコーディングで作成した鬼ごっこ的ゲーム。色付きの棒人間たちが、隠れたりアイテムを駆使したりして、鬼から逃げ切るアクションゲーム。" },
 ];
 
 export default function Works() {

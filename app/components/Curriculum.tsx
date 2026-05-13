@@ -4,7 +4,7 @@ export default function Curriculum() {
       num: "01",
       en: "Phase 01 — Ignition",
       name: "点火",
-      when: "Day 1 · 逗子 (土)",
+      when: "Day1・逗子 6/14(日)",
       body: [
         "自らのPCに環境を構築。基本的な操作方法を学んだうえで、その日のうちにプロトタイプを動かします。",
         "夜、時間のある方は焚火を囲んで「どのような世界を作りたいか」を語り合いましょう。",
@@ -24,7 +24,7 @@ export default function Curriculum() {
       num: "03",
       en: "Phase 03 — Deployment",
       name: "放つ",
-      when: "Final Day · 南房総 (土)",
+      when: "Final Day・南房総 7/11(土)",
       body: [
         "最終の成果発表の日。自らの成長を実感し、新しい旅路が始まる。完成度は問わない。しかし、必ず「世の中に公開（デプロイ）」する。",
         "自らの手でURLを生み出した事実が、あなたのマインドセットを不可逆的に変える。",

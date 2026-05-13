@@ -19,19 +19,20 @@ export default function Hero() {
         }}>
           {/* Left: Text */}
           <div>
-            <div className="resp-nowrap" style={{
-              fontFamily: "var(--font-display)",
-              fontStyle: "italic",
-              fontSize: 18,
-              color: "var(--terracotta)",
-              marginBottom: 24,
-              display: "flex",
+            <div style={{
+              display: "inline-flex",
               alignItems: "center",
-              gap: 14,
-              whiteSpace: "nowrap",
+              fontFamily: "var(--font-sans)",
+              fontSize: 13,
+              color: "var(--terracotta)",
+              border: "1.5px solid var(--terracotta)",
+              padding: "5px 14px",
+              borderRadius: 999,
+              marginBottom: 20,
+              letterSpacing: "0.04em",
+              fontWeight: 500,
             }}>
-              <span style={{ width: 36, height: 1, background: "var(--terracotta)", display: "inline-block", flexShrink: 0 }} />
-              Digital Harappa University · Cohort 01
+              第1期（2026/6/14-7/11）参加者募集中
             </div>
 
             <div className="resp-nowrap" style={{
@@ -123,7 +124,7 @@ export default function Hero() {
               letterSpacing: "0.06em",
             }}>
               {[
-                { label: "NEXT COHORT", val: "第1期 / 2026 Summer" },
+                { label: "NEXT COHORT", val: "第1期 / 2026.5.14-" },
                 { label: "FIELD", val: "逗子 × 南房総" },
                 { label: "DURATION", val: "1ヶ月 Sprint" },
               ].map(({ label, val }) => (
@@ -137,29 +138,6 @@ export default function Hero() {
 
           {/* Right: Image collage */}
           <div className="resp-hero-photo" style={{ position: "relative", aspectRatio: "4/5" }}>
-            <div className="resp-hero-badge" style={{
-              position: "absolute",
-              top: -10, left: -20,
-              width: 110, height: 110,
-              borderRadius: "50%",
-              background: "var(--terracotta)",
-              color: "var(--paper)",
-              display: "grid",
-              placeItems: "center",
-              textAlign: "center",
-              fontFamily: "var(--font-display)",
-              fontStyle: "italic",
-              lineHeight: 1.1,
-              transform: "rotate(-8deg)",
-              boxShadow: "0 8px 24px -8px rgba(196, 117, 74, 0.6)",
-              zIndex: 2,
-            }}>
-              <div>
-                <span className="resp-hero-badge-num" style={{ fontSize: 32, display: "block", fontWeight: 600 }}>1st</span>
-                <span className="resp-hero-badge-sub" style={{ fontSize: 11, letterSpacing: "0.12em", fontStyle: "normal", fontFamily: "var(--font-sans)" }}>COHORT OPEN</span>
-              </div>
-            </div>
-
             <div style={{
               position: "absolute",
               inset: "0 30px 60px 0",
@@ -171,10 +149,10 @@ export default function Hero() {
 
             <div style={{
               position: "absolute",
-              width: "50%",
+              width: "52%",
               aspectRatio: "4/3",
               right: 0, bottom: 0,
-              backgroundImage: "url('/images/photo-group-laugh.jpg')",
+              backgroundImage: "url('/images/DSC_0733.JPG')",
               backgroundSize: "cover",
               backgroundPosition: "center",
               border: "8px solid var(--paper)",

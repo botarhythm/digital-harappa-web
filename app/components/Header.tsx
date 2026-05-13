@@ -34,7 +34,7 @@ export default function Header() {
             fontSize: 22,
             color: "var(--sea-deep)",
             letterSpacing: "0.02em",
-          }}>Digital Harappa</span>
+          }}>Digital Harappa Univ.</span>
           <span className="resp-hide" style={{
             fontFamily: "var(--font-serif)",
             fontStyle: "normal",
