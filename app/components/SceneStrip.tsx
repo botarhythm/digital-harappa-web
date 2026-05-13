@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const photos = [
   "/images/cohort00-event-1.jpg",
   "/images/cohort00-event-3.jpg",
@@ -9,14 +11,6 @@ export default function SceneStrip() {
     <section style={{ background: "var(--paper)", padding: "80px 0 100px" }}>
       <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 28, maxWidth: 760 }}>
-          <div style={{
-            fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
-            color: "var(--terracotta)", letterSpacing: "0.1em",
-            display: "inline-flex", alignItems: "center", gap: 12, marginBottom: 12,
-          }}>
-            <span style={{ width: 24, height: 1, background: "var(--terracotta)", display: "inline-block" }} />
-            Cohort 00 · Closing Day
-          </div>
           <h3 style={{
             fontFamily: "var(--font-serif)", fontWeight: 600,
             fontSize: "clamp(22px, 2.4vw, 30px)", lineHeight: 1.4,
@@ -66,6 +60,24 @@ export default function SceneStrip() {
               }} />
             </figure>
           ))}
+        </div>
+
+        <div style={{ marginTop: 40 }}>
+          <Link href="#apply" style={{
+            display: "inline-flex", alignItems: "center", gap: 10,
+            padding: "16px 28px",
+            background: "var(--sea-deep)",
+            color: "var(--paper)",
+            textDecoration: "none",
+            borderRadius: 999,
+            fontFamily: "var(--font-sans)",
+            fontSize: 14,
+            fontWeight: 500,
+            letterSpacing: "0.04em",
+            border: "1px solid var(--sea-deep)",
+          }}>
+            第1期にエントリー <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+          </Link>
         </div>
       </div>
     </section>

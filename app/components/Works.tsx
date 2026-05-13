@@ -104,29 +104,29 @@ export default function Works() {
           ))}
         </div>
 
-        {!expanded && (
-          <div style={{ textAlign: "center", marginTop: 40 }}>
-            <button
-              onClick={() => setExpanded(true)}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 10,
-                padding: "14px 32px",
-                background: "transparent",
-                color: "var(--sea-deep)",
-                border: "1.5px solid var(--sea-deep)",
-                borderRadius: 999,
-                fontFamily: "var(--font-sans)",
-                fontSize: 14,
-                fontWeight: 500,
-                letterSpacing: "0.04em",
-                cursor: "pointer",
-              }}
-            >
-              制作物をもっとみる
-              <span style={{ fontFamily: "var(--font-display)", fontSize: 18, lineHeight: 1 }}>↓</span>
-            </button>
-          </div>
-        )}
+        <div style={{ textAlign: "center", marginTop: 40 }}>
+          <button
+            onClick={() => setExpanded(v => !v)}
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 10,
+              padding: "14px 32px",
+              background: "transparent",
+              color: "var(--sea-deep)",
+              border: "1.5px solid var(--sea-deep)",
+              borderRadius: 999,
+              fontFamily: "var(--font-sans)",
+              fontSize: 14,
+              fontWeight: 500,
+              letterSpacing: "0.04em",
+              cursor: "pointer",
+            }}
+          >
+            {expanded ? "制作物を折りたたむ" : "制作物をもっとみる"}
+            <span style={{ fontFamily: "var(--font-display)", fontSize: 18, lineHeight: 1 }}>
+              {expanded ? "↑" : "↓"}
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );

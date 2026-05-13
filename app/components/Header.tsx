@@ -30,7 +30,7 @@ export default function Header() {
             fontSize: 13,
             fontFamily: "var(--font-display)",
           }}>原</span>
-          <span className="resp-logo-text" style={{
+          <span className="resp-logo-text resp-hide" style={{
             fontFamily: "var(--font-display)",
             fontStyle: "italic",
             fontSize: 22,
@@ -38,7 +38,7 @@ export default function Header() {
             letterSpacing: "0.02em",
             whiteSpace: "nowrap",
           }}>Digital Harappa Univ.</span>
-          <span className="resp-hide" style={{
+          <span className="resp-logo-jp" style={{
             fontFamily: "var(--font-serif)",
             fontStyle: "normal",
             fontSize: 14,
@@ -46,6 +46,7 @@ export default function Header() {
             borderLeft: "1px solid var(--line)",
             paddingLeft: 12,
             marginLeft: 4,
+            whiteSpace: "nowrap",
           }}>デジタル原っぱ大学</span>
         </Link>
 

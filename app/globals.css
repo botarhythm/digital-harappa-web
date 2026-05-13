@@ -63,6 +63,9 @@ body::before {
 /* Mobile-only line breaks: hidden on desktop, activated in mobile media query */
 .resp-show { display: none; }
 
+/* Header JP logo: hidden on desktop, shown on mobile */
+.resp-logo-jp { display: none; }
+
 /* ============================================================
    Responsive utilities (mobile-friendly overrides)
    Components opt in via className. Inline styles still drive
@@ -92,8 +95,8 @@ body::before {
   .resp-curriculum { grid-template-columns: 32px 1fr !important; gap: 16px !important; }
   .resp-curriculum-body { grid-column: 2 !important; margin-top: 16px !important; }
 
-  /* Header: shrink logo text and entry button on mobile */
-  .resp-logo-text  { font-size: 15px !important; }
+  /* Header: show JP logo, hide EN logo, shrink entry button on mobile */
+  .resp-logo-jp    { display: inline !important; }
   .resp-entry-btn  { padding: 7px 12px !important; font-size: 11px !important; }
 
   /* Hero collage: shrink and reposition floating decorative badge */
