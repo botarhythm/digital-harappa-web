@@ -19,7 +19,7 @@ export default function SceneStrip() {
             最終日まで、人と人で学び合う。
           </h3>
           <p style={{ fontSize: 15, lineHeight: 1.95, color: "var(--ink-soft)", margin: 0 }}>
-            AIと向き合うのは一人の作業。けれどデジタル原っぱは、最後まで隣で誰かが手を動かしている。
+            AIと向き合うのは一人の作業。けれどデジハラは、最後まで隣で誰かが手を動かしている。
             <strong style={{
               color: "var(--ink)", fontWeight: 600,
               background: "linear-gradient(transparent 62%, rgba(196, 117, 74, 0.4) 62%)",

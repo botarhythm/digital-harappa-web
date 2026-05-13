@@ -37,7 +37,7 @@ export default function Header() {
             color: "var(--sea-deep)",
             letterSpacing: "0.02em",
             whiteSpace: "nowrap",
-          }}>Digital Harappa Univ.</span>
+          }}>Digital Harappa Daigaku</span>
           <span className="resp-logo-jp" style={{
             fontFamily: "var(--font-serif)",
             fontStyle: "normal",
