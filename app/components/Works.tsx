@@ -1,8 +1,10 @@
+"use client";
 import Image from "next/image";
+import { useState } from "react";
 
 const works = [
   { img: "/works/1.png",  landscape: false, tag: "physical, smart phone, playful, Antigravity",        name: "めんこスカウター",          by: "by シンジ",        desc: "スマートフォンのセンサーを活用。床の振動でめんこの強さを計測・記録するアプリ。強さはランキング形式で記録されるとともに、経年の変化も画像つきで保存できる。" },
-{ img: "/works/3.png",  landscape: true,  tag: "AI, Antigravity",                                    name: "Advanced AI-partner",       by: "by かいと（10歳）", desc: "LLMのAPIを使わず、ルール・データテーブル・Web検索を組み合わせてAIらしい対話を実現。しりとりやじゃんけんも可能で、AIの仕組みそのものを問い直す意欲作。" },
+  { img: "/works/3.png",  landscape: true,  tag: "AI, Antigravity",                                    name: "Advanced AI-partner",       by: "by かいと（10歳）", desc: "LLMのAPIを使わず、ルール・データテーブル・Web検索を組み合わせてAIらしい対話を実現。しりとりやじゃんけんも可能で、AIの仕組みそのものを問い直す意欲作。" },
   { img: "/works/4.png",  landscape: false, tag: "Life tool, log, Claude Code",                        name: "Diet Tracker 食事帳",       by: "by なおこ",        desc: "ダイエットを実現するための記録アプリ。目標・体調・アレルギー情報から1日のカロリーと献立を提案。食事記録や常備食材管理も実装。" },
   { img: "/works/5.png",  landscape: true,  tag: "Business tool, log, AI, Claude Code",               name: "対話からの文章作成ツール",  by: "by はまのり",      desc: "自身の著作物や過去の成果物をAIに読み込ませ、独自の文体と専門知識を反映したアウトプットを生成。単なる情報生成を超えたパーソナライズドAIアシスタント。" },
   { img: "/works/6.png",  landscape: true,  tag: "web site, portfolio, Manus",                         name: "個人ポートフォリオサイト",  by: "by みほこ",        desc: "これまで存在しなかった本人のポートフォリオサイトを製作。サイト製作とあわせて、新しいパッケージプログラムを開発し、サイトに掲載。" },
@@ -15,7 +17,54 @@ const works = [
   { img: "/images/bouningen.png", landscape: true, tag: "game, action",                              name: "逃げろ！棒人間",            by: "by たつさん", desc: "お子様と一緒にAIとの要件定義に取り組みながらバイブコーディングで作成した鬼ごっこ的ゲーム。色付きの棒人間たちが、隠れたりアイテムを駆使したりして、鬼から逃げ切るアクションゲーム。" },
 ];
 
+const INITIAL_COUNT = 3;
+
+function WorkCard({ w }: { w: typeof works[number] }) {
+  return (
+    <div style={{
+      background: "var(--paper)",
+      border: "1px solid var(--line-soft)",
+      overflow: "hidden",
+      display: "flex",
+      flexDirection: "column",
+    }}>
+      <div style={{
+        position: "relative", aspectRatio: "3/4", overflow: "hidden",
+        background: w.landscape ? "var(--paper-deep)" : undefined,
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}>
+        <Image
+          src={w.img}
+          alt={w.name}
+          fill
+          unoptimized
+          style={{
+            objectFit: w.landscape ? "contain" : "cover",
+            objectPosition: w.landscape ? "center" : "top",
+          }}
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
+      </div>
+      <div style={{ padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: 6 }}>
+        <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 18, color: "var(--sea-deep)", lineHeight: 1.4, margin: 0 }}>{w.name}</h3>
+        {w.by && (
+          <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-soft)", letterSpacing: "0.04em" }}>{w.by}</div>
+        )}
+        {w.desc && (
+          <p style={{ fontSize: 13, lineHeight: 1.85, color: "var(--ink-soft)", margin: "4px 0 0" }}>{w.desc}</p>
+        )}
+        {w.tag && (
+          <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 11, color: "var(--terracotta)", marginTop: 8 }}>{w.tag}</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Works() {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? works : works.slice(0, INITIAL_COUNT);
+
   return (
     <section id="works" className="resp-section" style={{ background: "var(--paper-warm)", padding: "140px 0" }}>
       <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
@@ -50,46 +99,34 @@ export default function Works() {
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: 24,
         }}>
-          {works.map((w) => (
-            <div key={w.img} style={{
-              background: "var(--paper)",
-              border: "1px solid var(--line-soft)",
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-            }}>
-              <div style={{
-                position: "relative", aspectRatio: "3/4", overflow: "hidden",
-                background: w.landscape ? "var(--paper-deep)" : undefined,
-                display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <Image
-                  src={w.img}
-                  alt={w.name}
-                  fill
-                  unoptimized
-                  style={{
-                    objectFit: w.landscape ? "contain" : "cover",
-                    objectPosition: w.landscape ? "center" : "top",
-                  }}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <div style={{ padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: 6 }}>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 18, color: "var(--sea-deep)", lineHeight: 1.4, margin: 0 }}>{w.name}</h3>
-                {w.by && (
-                  <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-soft)", letterSpacing: "0.04em" }}>{w.by}</div>
-                )}
-                {w.desc && (
-                  <p style={{ fontSize: 13, lineHeight: 1.85, color: "var(--ink-soft)", margin: "4px 0 0" }}>{w.desc}</p>
-                )}
-                {w.tag && (
-                  <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 11, color: "var(--terracotta)", marginTop: 8 }}>{w.tag}</div>
-                )}
-              </div>
-            </div>
+          {visible.map((w) => (
+            <WorkCard key={w.img} w={w} />
           ))}
         </div>
+
+        {!expanded && (
+          <div style={{ textAlign: "center", marginTop: 40 }}>
+            <button
+              onClick={() => setExpanded(true)}
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 10,
+                padding: "14px 32px",
+                background: "transparent",
+                color: "var(--sea-deep)",
+                border: "1.5px solid var(--sea-deep)",
+                borderRadius: 999,
+                fontFamily: "var(--font-sans)",
+                fontSize: 14,
+                fontWeight: 500,
+                letterSpacing: "0.04em",
+                cursor: "pointer",
+              }}
+            >
+              制作物をもっとみる
+              <span style={{ fontFamily: "var(--font-display)", fontSize: 18, lineHeight: 1 }}>↓</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
