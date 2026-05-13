@@ -40,14 +40,16 @@ export default function Entry() {
           — Cohort 01 · Now Recruiting
         </div>
         <h2 style={{
-          fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 4.5vw, 56px)",
+          fontFamily: "var(--font-serif)", fontSize: "clamp(30px, 4.5vw, 56px)",
           fontWeight: 600, margin: "0 0 24px", color: "var(--paper)", lineHeight: 1.3,
         }}>
-          第1期、はじまります。
+          第1期、<br className="resp-show" />はじまります。
         </h2>
         <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 600, margin: "0 auto 40px" }}>
-          作りたい何かが既にある人も、まだ霧の中の人も。<br />
-          手を動かしながら、一緒に輪郭を見つけにいきましょう。
+          作りたい何かが既にある人も、<br className="resp-show" />
+          まだ霧の中の人も。<br />
+          手を動かしながら、<br className="resp-show" />
+          一緒に輪郭を見つけにいきましょう。
         </p>
 
         {/* Specs grid */}

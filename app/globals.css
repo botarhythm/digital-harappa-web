@@ -60,6 +60,9 @@ body::before {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
+/* Mobile-only line breaks: hidden on desktop, activated in mobile media query */
+.resp-show { display: none; }
+
 /* ============================================================
    Responsive utilities (mobile-friendly overrides)
    Components opt in via className. Inline styles still drive
@@ -81,6 +84,9 @@ body::before {
 
   /* Hide elements on mobile (e.g. desktop nav, decorative collage parts) */
   .resp-hide       { display: none !important; }
+
+  /* Show elements only on mobile (e.g. mobile-only line breaks) */
+  .resp-show       { display: initial !important; }
 
   /* Curriculum: collapse 3 cols (number / meta / body) into number + stacked content */
   .resp-curriculum { grid-template-columns: 32px 1fr !important; gap: 16px !important; }
