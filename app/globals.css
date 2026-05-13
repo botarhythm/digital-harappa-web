@@ -63,8 +63,6 @@ body::before {
 /* Mobile-only line breaks: hidden on desktop, activated in mobile media query */
 .resp-show { display: none; }
 
-/* Header JP logo: hidden on desktop, shown on mobile */
-.resp-logo-jp { display: none; }
 
 /* ============================================================
    Responsive utilities (mobile-friendly overrides)
