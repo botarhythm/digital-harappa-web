@@ -17,16 +17,17 @@ const guides = [
     role: "Facilitator · つくるを遊ぶ人",
     tagline: "「失敗」も楽しさの一部。\nつくるを遊ぶ。",
     bio: "原っぱ大学ガクチョー。野山で遊び、AIに熱中。2025年からは自らの秘書を作ろうとするも思うようなものがなかなかできなかったが、2026年1月より自社の業務支援システム「Harappa Management Cockpit」を開発、運用する。",
-    msg: "「とにかくやってみること。それがすべて」\n\n左のもっちゃんと同様、僕も非エンジニアです。でもこの1年、AIと一緒にデジタルでものづくりをしまくりました。その多くが失敗で、時間ばかり溶けて行ったのは事実だけれど。自分の欲しい何かが形になる喜びはリアルだろうとデジタルだろうと関係なく、嬉しい。この喜びこそが僕の行動の源泉。\n\nAIの進化によって、僕たちはこの喜びと作りたいという欲求さえあれば本当に、本当に、自分たちの欲しいものを生み出せる。この実感に日々、興奮しています。\n\n手を動かすことで広がる世界が目の前に広がっています。一緒に、変化の時代を楽しみましょう！",
-    photo: "/images/akira_tsukakoshi.jpg",
+    msg: "「とにかくやってみること。それがすべて」\n\nもっちゃんと同様、僕も非エンジニアです。でもこの1年、AIと一緒にデジタルでものづくりをしまくりました。その多くが失敗で、時間ばかり溶けて行ったのは事実だけれど。自分の欲しい何かが形になる喜びはリアルだろうとデジタルだろうと関係なく、嬉しい。この喜びこそが僕の行動の源泉。\n\nAIの進化によって、僕たちはこの喜びと作りたいという欲求さえあれば本当に、本当に、自分たちの欲しいものを生み出せる。この実感に日々、興奮しています。\n\n手を動かすことで広がる世界が目の前に広がっています。一緒に、変化の時代を楽しみましょう！",
+    photo: "/images/83282432bdcaa2c8.jpg",
+    photoPosition: "center 75%",
     badge: "@ Zushi",
   },
 ];
 
 export default function Guides() {
   return (
-    <section id="guides" style={{ padding: "140px 0", background: "var(--paper-warm)" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+    <section id="guides" className="resp-section" style={{ padding: "140px 0", background: "var(--paper-warm)" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 64, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
@@ -51,7 +52,7 @@ export default function Guides() {
         </div>
 
         {guides.map((g, i, arr) => (
-          <div key={g.nameEn} style={{
+          <div key={g.nameEn} className="resp-grid" style={{
             display: "grid",
             gridTemplateColumns: "0.9fr 1.4fr",
             gap: 56,
@@ -61,7 +62,7 @@ export default function Guides() {
           }}>
             {/* Portrait */}
             <div style={{ aspectRatio: "4/5", position: "relative", overflow: "hidden" }}>
-              <Image src={g.photo} alt={g.nameJp} fill style={{ objectFit: "cover" }} />
+              <Image src={g.photo} alt={g.nameJp} fill style={{ objectFit: "cover", objectPosition: g.photoPosition ?? "center" }} />
               <div style={{
                 position: "absolute", bottom: 16, left: 16,
                 background: "var(--paper)", padding: "6px 12px",

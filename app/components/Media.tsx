@@ -1,15 +1,15 @@
 import Link from "next/link";
 
 const mediaItems = [
-  { kind: "YouTube Channel", title: "デジタル原っぱ大学\nYouTubeチャンネル", en: "activity log & dialogues", arrow: "channel →", href: "https://youtube.com/channel/UCw6hUbyuco-Gnh1cck3_XDA" },
   { kind: "Concept Movie", title: "コンセプトムービー", en: "why we do this", arrow: "watch →", href: "https://www.youtube.com/embed/jKVpwjkDVzw" },
+  { kind: "YouTube Channel", title: "デジタル原っぱ大学\nYouTubeチャンネル", en: "activity log & dialogues", arrow: "channel →", href: "https://youtube.com/channel/UCw6hUbyuco-Gnh1cck3_XDA" },
   { kind: "Podcast", title: "デジタル原っぱ Podcast", en: "on Spotify", arrow: "listen →", href: "https://open.spotify.com/episode/2ynQFEtBOCfYoWJ9r9U8xD" },
 ];
 
 export default function Media() {
   return (
-    <section id="media" style={{ padding: "120px 0", background: "var(--paper)" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+    <section id="media" className="resp-section" style={{ padding: "120px 0", background: "var(--paper)" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 24, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
@@ -30,7 +30,7 @@ export default function Media() {
           <p style={{ fontSize: 17, lineHeight: 2, color: "var(--ink-soft)" }}>デジタル原っぱの活動やメッセージを、動画と音声でお届けします。</p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div className="resp-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
           {mediaItems.map((m) => (
             <Link key={m.kind} href={m.href} target="_blank" rel="noopener" style={{
               border: "1px solid var(--line-soft)",

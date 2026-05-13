@@ -33,8 +33,8 @@ export default function Curriculum() {
   ];
 
   return (
-    <section id="curriculum" style={{ background: "var(--paper)", padding: "140px 0" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+    <section id="curriculum" className="resp-section" style={{ background: "var(--paper)", padding: "140px 0" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 64, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
@@ -68,7 +68,7 @@ export default function Curriculum() {
           }} />
 
           {phases.map(({ num, en, name, when, body }, i, arr) => (
-            <div key={num} style={{
+            <div key={num} className="resp-curriculum" style={{
               display: "grid",
               gridTemplateColumns: "60px 1fr 1.4fr",
               gap: 32,
@@ -96,7 +96,7 @@ export default function Curriculum() {
                 }}>{when}</span>
               </div>
 
-              <div style={{ fontSize: 15, lineHeight: 2, color: "var(--ink-soft)" }}>
+              <div className="resp-curriculum-body" style={{ fontSize: 15, lineHeight: 2, color: "var(--ink-soft)" }}>
                 {body.map((p, j) => <p key={j} style={{ margin: "0 0 12px" }}>{p}</p>)}
               </div>
             </div>

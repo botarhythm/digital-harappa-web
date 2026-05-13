@@ -9,8 +9,8 @@ const voices = [
 
 export default function Voices() {
   return (
-    <section id="voices" style={{ padding: "140px 0", background: "var(--paper)" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+    <section id="voices" className="resp-section" style={{ padding: "140px 0", background: "var(--paper)" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 32, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
@@ -33,7 +33,7 @@ export default function Voices() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 32 }}>
+        <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 32 }}>
           {voices.map((v) => (
             <div key={v.name + v.role} style={{
               background: "var(--paper-warm)",

@@ -13,12 +13,13 @@ const works = [
   { img: "/works/10.jpg", landscape: false, tag: "Life tool, log, Google calendar, Claude Code",      name: "ヨテイヌ",                  by: "by RYU",           desc: "テキストで入力した予定をAIが解析し、自動でGoogleカレンダーに登録。日程調整の手間をゼロにするスケジュール管理ツール。" },
   { img: "/works/11.png", landscape: false, tag: "bot, website, sns, Antigravity",                    name: "般若心経生態系",            by: "by としたん",      desc: "般若心経をテーマに、ツンデレAIキャラ「アーン」が西洋哲学を交えて案内。おみくじ・音楽・SNS自動投稿など多彩な機能を搭載。" },
   { img: "/works/12.png", landscape: true,  tag: "Business tool, Antigravity",                        name: "経費精算ツール",            by: "by ジャック",      desc: "複数法人・カードが混在する経費精算を自動化。カード明細とGoogleカレンダーを連携し、勘定科目ごとに仕分けて各社フォーマットのシートを自動生成。" },
+  { img: "/images/bouningen.png", landscape: true, tag: "game, action",                              name: "逃げろ！棒人間",            by: "by たつさん（50代・会社員）", desc: "お子様と一緒にAIとの要件定義に取り組みながらバイブコーディングで作成した鬼ごっこ的ゲーム。色付きの棒人間たちが、隠れたりアイテムを駆使したりして、鬼から逃げ切るアクションゲーム。" },
 ];
 
 export default function Works() {
   return (
-    <section id="works" style={{ background: "var(--paper-warm)", padding: "140px 0" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+    <section id="works" className="resp-section" style={{ background: "var(--paper-warm)", padding: "140px 0" }}>
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
         <div style={{ marginBottom: 40, maxWidth: 760 }}>
           <div style={{
             fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 14,
@@ -38,11 +39,14 @@ export default function Works() {
           </h2>
           <p style={{ fontSize: 17, lineHeight: 2, color: "var(--ink-soft)" }}>
             非エンジニアの参加者が、AIと対話しながら1ヶ月で動かしたプロダクトたち。<br />
-            完成度ではなく「URLを生み出した事実」が、ここに残っています。
+            完成度ではなく「URLを生み出した事実」が、ここに残っています。<br />
+            <span style={{ fontSize: 14, color: "var(--ink-soft)", opacity: 0.8 }}>
+              ※ ここに掲載しているのは、第0期に生まれた数多くの制作物のうち、ごく一部です。
+            </span>
           </p>
         </div>
 
-        <div style={{
+        <div className="resp-grid-3" style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: 24,

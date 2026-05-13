@@ -1,12 +1,12 @@
 export default function Context() {
   return (
-    <section id="context" style={{
+    <section id="context" className="resp-section" style={{
       padding: "120px 0",
       background: "linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%)",
       position: "relative",
     }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
-        <div style={{
+      <div className="resp-container" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+        <div className="resp-grid" style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 80,
@@ -57,7 +57,7 @@ export default function Context() {
             <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
               {[
                 { place: "Zushi", sub: "逗子 / 神奈川", desc: "家族と原っぱで遊んだその延長で、AIと向き合う。日常の中に「つくる」を取り戻す拠点。" },
-                { place: "M. Boso", sub: "南房総 / 千葉", desc: "古民家とコーヒーと焚火。非日常の中で集中して実装し、海風に当たりながらアイデアを冷やす。" },
+                { place: "M. Boso", sub: "南房総 / 千葉", desc: "0期は廃校をリノベーションした「シラハマ校舎」で実施。会場は回によって変わるけれど、海風に当たりながら集中して実装する非日常はそのまま。" },
                 { place: "Online", sub: "Discord / Anywhere", desc: "3週間のVibe Coding期間は、互いの試行錯誤のログを共有する実験場として機能する。" },
               ].map(({ place, sub, desc }, i, arr) => (
                 <div key={place} style={{
