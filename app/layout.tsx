@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   verification: {
-    google: "39e15299bea86d1a",
+    google: "N9Fa6qsi7Ww_kP7F0M8on1W0WxBQWpLqHoweJsVtLTY",
   },
 };
 
