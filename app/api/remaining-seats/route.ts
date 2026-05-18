@@ -14,12 +14,8 @@ export async function GET() {
     }
 
     const text = await res.text();
-    const lines = text.trim().split("\n");
-    // ヘッダー行を除き、1列目（タイムスタンプ）が空でない行だけを集計
-    const responseCount = lines.slice(1).filter(line => {
-      const firstField = line.split(",")[0].replace(/^"|"$/g, "").trim();
-      return firstField.length > 0;
-    }).length;
+    // タイムスタンプ（YYYY/MM/DD H...）で始まる行だけを集計。自由記述欄の改行を含む行を除外する
+    const responseCount = (text.match(/^\d{4}\/\d{2}\/\d{2} /gm) ?? []).length;
     const remaining = Math.max(0, CAPACITY - responseCount);
 
     return NextResponse.json({ remaining, responseCount, capacity: CAPACITY });
