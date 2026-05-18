@@ -14,8 +14,12 @@ export async function GET() {
     }
 
     const text = await res.text();
-    const rows = text.trim().split("\n").filter(Boolean);
-    const responseCount = Math.max(0, rows.length - 1); // 1行目はヘッダー
+    const lines = text.trim().split("\n");
+    // ヘッダー行を除き、1列目（タイムスタンプ）が空でない行だけを集計
+    const responseCount = lines.slice(1).filter(line => {
+      const firstField = line.split(",")[0].replace(/^"|"$/g, "").trim();
+      return firstField.length > 0;
+    }).length;
     const remaining = Math.max(0, CAPACITY - responseCount);
 
     return NextResponse.json({ remaining, responseCount, capacity: CAPACITY });

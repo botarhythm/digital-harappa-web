@@ -8,8 +8,11 @@ async function getRemainingSeats(): Promise<number | null> {
     );
     if (!res.ok) return null;
     const text = await res.text();
-    const rows = text.trim().split("\n").filter(Boolean);
-    const responseCount = Math.max(0, rows.length - 1);
+    const lines = text.trim().split("\n");
+    const responseCount = lines.slice(1).filter(line => {
+      const firstField = line.split(",")[0].replace(/^"|"$/g, "").trim();
+      return firstField.length > 0;
+    }).length;
     return Math.max(0, 15 - responseCount);
   } catch {
     return null;
