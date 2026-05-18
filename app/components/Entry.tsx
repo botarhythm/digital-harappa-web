@@ -1,5 +1,21 @@
 import Link from "next/link";
 
+async function getRemainingSeats(): Promise<number | null> {
+  try {
+    const res = await fetch(
+      `https://docs.google.com/spreadsheets/d/1IOokcpSGglbc2i2vymAlACLZOtjB7eWLRoARBuHFCbs/export?format=csv&gid=53345339`,
+      { next: { revalidate: 300 } }
+    );
+    if (!res.ok) return null;
+    const text = await res.text();
+    const rows = text.trim().split("\n").filter(Boolean);
+    const responseCount = Math.max(0, rows.length - 1);
+    return Math.max(0, 15 - responseCount);
+  } catch {
+    return null;
+  }
+}
+
 const specs: { label: string; val: string; sub: string }[] = [
   { label: "Opening Day", val: "2026/6/14（日）", sub: "10:00–17:00\n神奈川県逗子市" },
   { label: "Closing Day",  val: "2026/7/11（土）", sub: "10:00–17:00\n千葉県南房総市" },
@@ -15,7 +31,8 @@ const conditions = [
   "claude pro プランなどAI各社のいずれかの有料プランに加入できる方",
 ];
 
-export default function Entry() {
+export default async function Entry() {
+  const remaining = await getRemainingSeats();
   return (
     <section id="apply" className="resp-section" style={{
       background: "var(--sea-deep)",
@@ -187,6 +204,22 @@ export default function Entry() {
           <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", letterSpacing: "0.1em", fontFamily: "var(--font-sans)", marginBottom: 6 }}>申し込み締め切り日</div>
           <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--paper)" }}>2026年5月31日（日）23:59</div>
           <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", marginTop: 8 }}>※定員に達し次第締め切ります。</div>
+
+          {/* 残り枠数 */}
+          {remaining !== null && (
+            <div style={{
+              display: "inline-block",
+              marginTop: 20,
+              padding: "10px 28px",
+              background: remaining <= 3 ? "rgba(180, 60, 40, 0.25)" : "rgba(245,239,228,0.1)",
+              border: `1px solid ${remaining <= 3 ? "rgba(220,100,80,0.6)" : "rgba(245,239,228,0.25)"}`,
+              borderRadius: 999,
+            }}>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginRight: 8 }}>残り</span>
+              <span style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 600, color: remaining <= 3 ? "rgb(255,160,140)" : "var(--paper)" }}>{remaining}</span>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginLeft: 6 }}>名</span>
+            </div>
+          )}
         </div>
 
         <Link href="https://docs.google.com/forms/d/e/1FAIpQLSe_N2uFJUFDDP3bTSLfcROfxKXtFaWV4ip_nHlr4Qxq2BpPRA/viewform?usp=dialog" target="_blank" rel="noopener" style={{

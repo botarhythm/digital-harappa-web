@@ -1,9 +1,40 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://digital.harappa-daigaku.jp";
+
 export const metadata: Metadata = {
   title: "デジタル原っぱ大学 第1期 — 思考と実装の距離をゼロにする",
   description: "「思考」と「実装」の距離を、ゼロにする。逗子と南房総をつなぐ、AIと共創する原っぱ。",
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    title: "デジタル原っぱ大学 第1期 — 思考と実装の距離をゼロにする",
+    description: "「思考」と「実装」の距離を、ゼロにする。逗子と南房総をつなぐ、AIと共創する原っぱ。",
+    url: siteUrl,
+    siteName: "デジタル原っぱ大学",
+    locale: "ja_JP",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero.png",
+        width: 1200,
+        height: 630,
+        alt: "デジタル原っぱ大学",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "デジタル原っぱ大学 第1期 — 思考と実装の距離をゼロにする",
+    description: "「思考」と「実装」の距離を、ゼロにする。逗子と南房総をつなぐ、AIと共創する原っぱ。",
+    images: ["/images/hero.png"],
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
+  verification: {
+    google: "39e15299bea86d1a",
+  },
 };
 
 export default function RootLayout({
