@@ -36,19 +36,81 @@ export default function Entry() {
       }} />
 
       <div className="resp-container" style={{ maxWidth: 880, margin: "0 auto", padding: "0 32px", position: "relative", zIndex: 1, textAlign: "center" }}>
+        {/* SOLD OUT Banner */}
+        <div style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          padding: "6px 16px",
+          background: "rgba(196, 117, 74, 0.15)",
+          border: "1px solid rgba(196, 117, 74, 0.4)",
+          borderRadius: 999,
+          color: "var(--terracotta)",
+          fontSize: 13,
+          fontWeight: 600,
+          letterSpacing: "0.08em",
+          marginBottom: 24,
+          backdropFilter: "blur(8px)"
+        }}>
+          COHORT 01 SOLD OUT
+        </div>
+
         <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 22, color: "rgba(245, 239, 228, 0.7)", marginBottom: 12 }}>
-          — Cohort 01 · Now Recruiting
+          — Cohort 02 · Pre-Registration
         </div>
         <h2 style={{
           fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 4.5vw, 56px)",
           fontWeight: 600, margin: "0 0 24px", color: "var(--paper)", lineHeight: 1.3,
         }}>
-          第1期、はじまります。
+          第1期満員御礼。<br/>第2期の優先案内を開始します。
         </h2>
-        <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 600, margin: "0 auto 40px" }}>
-          作りたい何かが既にある人も、まだ霧の中の人も。<br />
-          手を動かしながら、一緒に輪郭を見つけにいきましょう。
+        <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 640, margin: "0 auto 40px" }}>
+          第1期（2026年夏）はご好評につき定員に達したため、お申し込みを締め切りました。<br />
+          現在、次期（第2期）の開催に向けた準備を進めております。<br />
+          開催日程や募集開始の情報を優先的に受け取りたい方は、下記よりご登録ください。
         </p>
+
+        {/* 優先案内登録への直通CTA */}
+        <div style={{ marginBottom: 64 }}>
+          <Link href="https://forms.gle/NyhPPVYhdAuSDBEa6" target="_blank" rel="noopener" style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "20px 48px",
+            background: "linear-gradient(135deg, var(--terracotta), #e05e36)",
+            color: "var(--paper)",
+            textDecoration: "none",
+            borderRadius: 999,
+            fontFamily: "var(--font-sans)",
+            fontSize: 16,
+            fontWeight: 600,
+            letterSpacing: "0.06em",
+            boxShadow: "0 20px 40px -15px rgba(196, 117, 74, 0.5)",
+            border: "1px solid var(--terracotta)",
+          }}>
+            第2期の優先案内メールに登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>→</span>
+          </Link>
+        </div>
+
+        {/* 第1期 開催実績（参考情報）の表示 */}
+        <div style={{ borderTop: "1px solid rgba(245, 239, 228, 0.15)", paddingTop: 48, marginTop: 40 }}>
+          <div style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: 18,
+            fontWeight: 600,
+            color: "rgba(245, 239, 228, 0.9)",
+            marginBottom: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 16
+          }}>
+            <span style={{ width: 24, height: 1, background: "rgba(245, 239, 228, 0.3)" }} />
+            第1期 募集要項（参考情報）
+            <span style={{ width: 24, height: 1, background: "rgba(245, 239, 228, 0.3)" }} />
+          </div>
+
+          <div style={{ opacity: 0.8 }}>
 
         {/* Specs grid */}
         <div className="resp-grid-4-2" style={{
@@ -185,16 +247,21 @@ export default function Entry() {
           <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--paper)" }}>2026年5月31日（日）23:59</div>
         </div>
 
-        <Link href="https://forms.gle/NyhPPVYhdAuSDBEa6" target="_blank" rel="noopener" style={{
-          display: "inline-flex", alignItems: "center", gap: 10,
-          padding: "18px 36px",
-          background: "var(--terracotta)", color: "var(--paper)",
-          textDecoration: "none", borderRadius: 999,
-          fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
-          letterSpacing: "0.04em", border: "1px solid var(--terracotta)",
-        }}>
-          第1期にエントリーする <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
-        </Link>
+          </div>
+        </div>
+
+        <div style={{ marginTop: 64 }}>
+          <Link href="https://forms.gle/NyhPPVYhdAuSDBEa6" target="_blank" rel="noopener" style={{
+            display: "inline-flex", alignItems: "center", gap: 10,
+            padding: "18px 36px",
+            background: "transparent", color: "var(--paper)",
+            textDecoration: "none", borderRadius: 999,
+            fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
+            letterSpacing: "0.04em", border: "1px solid rgba(245, 239, 228, 0.4)",
+          }}>
+            第2期優先案内に登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

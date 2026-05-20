@@ -32,6 +32,18 @@ export default function Hero() {
             }}>
               <span style={{ width: 36, height: 1, background: "var(--terracotta)", display: "inline-block", flexShrink: 0 }} />
               Digital Harappa Daigaku · Cohort 01
+              <span style={{
+                fontFamily: "var(--font-sans)",
+                fontStyle: "normal",
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "2px 8px",
+                background: "rgba(196, 117, 74, 0.15)",
+                color: "var(--terracotta)",
+                borderRadius: 4,
+                border: "1px solid rgba(196, 117, 74, 0.3)",
+                marginLeft: 8,
+              }}>SOLD OUT</span>
             </div>
 
             <div className="resp-nowrap" style={{
@@ -94,7 +106,7 @@ export default function Hero() {
                 letterSpacing: "0.04em",
                 border: "1px solid var(--sea-deep)",
               }}>
-                第1期にエントリー <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+                第2期のお知らせを受け取る <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
               </Link>
               <Link href="#works" style={{
                 display: "inline-flex", alignItems: "center", gap: 10,
@@ -123,7 +135,7 @@ export default function Hero() {
               letterSpacing: "0.06em",
             }}>
               {[
-                { label: "NEXT COHORT", val: "第1期 / 2026 Summer" },
+                { label: "NEXT COHORT", val: "第2期 / 準備中（優先案内受付中）" },
                 { label: "FIELD", val: "逗子 × 南房総" },
                 { label: "DURATION", val: "1ヶ月 Sprint" },
               ].map(({ label, val }) => (
@@ -142,7 +154,7 @@ export default function Hero() {
               top: -10, left: -20,
               width: 110, height: 110,
               borderRadius: "50%",
-              background: "var(--terracotta)",
+              background: "linear-gradient(135deg, #7c2d12, #991b1b)",
               color: "var(--paper)",
               display: "grid",
               placeItems: "center",
@@ -151,12 +163,12 @@ export default function Hero() {
               fontStyle: "italic",
               lineHeight: 1.1,
               transform: "rotate(-8deg)",
-              boxShadow: "0 8px 24px -8px rgba(196, 117, 74, 0.6)",
+              boxShadow: "0 8px 24px -8px rgba(153, 27, 27, 0.6)",
               zIndex: 2,
             }}>
               <div>
-                <span className="resp-hero-badge-num" style={{ fontSize: 32, display: "block", fontWeight: 600 }}>1st</span>
-                <span className="resp-hero-badge-sub" style={{ fontSize: 11, letterSpacing: "0.12em", fontStyle: "normal", fontFamily: "var(--font-sans)" }}>COHORT OPEN</span>
+                <span className="resp-hero-badge-num" style={{ fontSize: 20, display: "block", fontWeight: 600, letterSpacing: "0.05em", marginBottom: 2 }}>満員御礼</span>
+                <span className="resp-hero-badge-sub" style={{ fontSize: 10, letterSpacing: "0.08em", fontStyle: "normal", fontFamily: "var(--font-sans)", opacity: 0.9 }}>1st COHORT<br/>SOLD OUT</span>
               </div>
             </div>
 
