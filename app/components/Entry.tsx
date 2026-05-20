@@ -62,12 +62,12 @@ export default function Entry() {
           fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 4.5vw, 56px)",
           fontWeight: 600, margin: "0 0 24px", color: "var(--paper)", lineHeight: 1.3,
         }}>
-          第1期満員御礼。<br/>第2期の優先案内を開始します。
+          第1期満員御礼。<br/>キャンセル待ち＆第2期優先案内を開始します。
         </h2>
         <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 640, margin: "0 auto 40px" }}>
           第1期（2026年夏）はご好評につき定員に達したため、お申し込みを締め切りました。<br />
-          現在、次期（第2期）の開催に向けた準備を進めております。<br />
-          開催日程や募集開始の情報を優先的に受け取りたい方は、下記よりご登録ください。
+          現在、第1期のキャンセル待ち枠、および第2期の開催決定時の優先案内の登録を受け付けております。<br />
+          ご希望の方は、下記よりご登録ください。
         </p>
 
         {/* 優先案内登録への直通CTA */}
@@ -88,7 +88,7 @@ export default function Entry() {
             boxShadow: "0 20px 40px -15px rgba(196, 117, 74, 0.5)",
             border: "1px solid var(--terracotta)",
           }}>
-            第2期の優先案内メールに登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>→</span>
+            キャンセル待ち＆2期優先案内に登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>→</span>
           </Link>
         </div>
 
@@ -259,7 +259,7 @@ export default function Entry() {
             fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
             letterSpacing: "0.04em", border: "1px solid rgba(245, 239, 228, 0.4)",
           }}>
-            第2期優先案内に登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+            キャンセル待ち＆2期優先案内に登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
           </Link>
         </div>
       </div>

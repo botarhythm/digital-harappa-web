@@ -71,7 +71,7 @@ export default function Header() {
             letterSpacing: "0.04em",
             textDecoration: "none",
           }}>
-            第2期案内登録
+            キャンセル待ち・2期案内
           </Link>
         </div>
       </div>
