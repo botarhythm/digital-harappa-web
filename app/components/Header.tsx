@@ -77,7 +77,7 @@ export default function Header() {
             whiteSpace: "nowrap",
             flexShrink: 0,
           }}>
-            第1期エントリー
+            キャンセル待ち・2期案内
           </Link>
         </div>
       </div>

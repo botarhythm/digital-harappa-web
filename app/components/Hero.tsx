@@ -22,17 +22,28 @@ export default function Hero() {
             <div style={{
               display: "inline-flex",
               alignItems: "center",
+              gap: 10,
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "var(--terracotta)",
-              border: "1.5px solid var(--terracotta)",
+              color: "#991b1b",
+              border: "1.5px solid #991b1b",
               padding: "5px 14px",
               borderRadius: 999,
               marginBottom: 20,
               letterSpacing: "0.04em",
               fontWeight: 500,
             }}>
-              第1期（2026/6/14-7/11）参加者募集中
+              第1期 満員御礼
+              <span style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "2px 8px",
+                background: "linear-gradient(135deg, #7c2d12, #991b1b)",
+                color: "var(--paper)",
+                borderRadius: 4,
+                letterSpacing: "0.08em",
+              }}>SOLD OUT</span>
             </div>
 
             <div className="resp-nowrap" style={{
@@ -95,7 +106,7 @@ export default function Hero() {
                 letterSpacing: "0.04em",
                 border: "1px solid var(--sea-deep)",
               }}>
-                第1期にエントリー <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+                キャンセル待ち＆2期優先案内 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
               </Link>
               <Link href="#works" style={{
                 display: "inline-flex", alignItems: "center", gap: 10,
@@ -124,7 +135,7 @@ export default function Hero() {
               letterSpacing: "0.06em",
             }}>
               {[
-                { label: "NEXT COHORT", val: "第1期 / 2026.6.14-" },
+                { label: "NEXT COHORT", val: "第2期 / 準備中（キャンセル待ち受付中）" },
                 { label: "FIELD", val: "逗子 × 南房総" },
                 { label: "DURATION", val: "1ヶ月 Sprint" },
               ].map(({ label, val }) => (
@@ -138,6 +149,30 @@ export default function Hero() {
 
           {/* Right: Image collage */}
           <div className="resp-hero-photo" style={{ position: "relative", aspectRatio: "4/5" }}>
+            {/* SOLD OUT 円形バッジ */}
+            <div className="resp-hero-badge" style={{
+              position: "absolute",
+              top: -10, left: -20,
+              width: 110, height: 110,
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, #7c2d12, #991b1b)",
+              color: "var(--paper)",
+              display: "grid",
+              placeItems: "center",
+              textAlign: "center",
+              fontFamily: "var(--font-display)",
+              fontStyle: "italic",
+              lineHeight: 1.1,
+              transform: "rotate(-8deg)",
+              boxShadow: "0 8px 24px -8px rgba(153, 27, 27, 0.6)",
+              zIndex: 2,
+            }}>
+              <div>
+                <span className="resp-hero-badge-num" style={{ fontSize: 20, display: "block", fontWeight: 600, letterSpacing: "0.05em", marginBottom: 2 }}>満員御礼</span>
+                <span className="resp-hero-badge-sub" style={{ fontSize: 10, letterSpacing: "0.08em", fontStyle: "normal", fontFamily: "var(--font-sans)", opacity: 0.9 }}>1st COHORT<br/>SOLD OUT</span>
+              </div>
+            </div>
+
             <div style={{
               position: "absolute",
               inset: "0 30px 60px 0",

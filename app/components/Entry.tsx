@@ -53,21 +53,81 @@ export default async function Entry() {
       }} />
 
       <div className="resp-container" style={{ maxWidth: 880, margin: "0 auto", padding: "0 32px", position: "relative", zIndex: 1, textAlign: "center" }}>
+        {/* SOLD OUT バナー */}
+        <div style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          padding: "6px 16px",
+          background: "rgba(196, 117, 74, 0.15)",
+          border: "1px solid rgba(196, 117, 74, 0.4)",
+          borderRadius: 999,
+          color: "var(--terracotta)",
+          fontSize: 13,
+          fontWeight: 600,
+          letterSpacing: "0.08em",
+          marginBottom: 24,
+          backdropFilter: "blur(8px)",
+        }}>
+          COHORT 01 SOLD OUT
+        </div>
+
         <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 22, color: "rgba(245, 239, 228, 0.7)", marginBottom: 12 }}>
-          — Cohort 01 · Now Recruiting
+          — Cohort 02 · Pre-Registration
         </div>
         <h2 style={{
           fontFamily: "var(--font-serif)", fontSize: "clamp(30px, 4.5vw, 56px)",
           fontWeight: 600, margin: "0 0 24px", color: "var(--paper)", lineHeight: 1.3,
         }}>
-          第1期、<br className="resp-show" />はじまります。
+          第1期満員御礼。<br />キャンセル待ち＆<br className="resp-show" />第2期優先案内を開始します。
         </h2>
-        <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 600, margin: "0 auto 40px" }}>
-          作りたい何かが既にある人も、<br className="resp-show" />
-          まだ霧の中の人も。<br />
-          手を動かしながら、<br className="resp-show" />
-          一緒に輪郭を見つけにいきましょう。
+        <p style={{ fontSize: 16, lineHeight: 2, color: "rgba(245, 239, 228, 0.82)", maxWidth: 640, margin: "0 auto 40px" }}>
+          第1期（2026年夏）はご好評につき定員に達したため、<br className="resp-show" />お申し込みを締め切りました。<br />
+          現在、第1期のキャンセル待ち枠、<br className="resp-show" />および第2期開催決定時の優先案内の登録を受け付けております。<br />
+          ご希望の方は、下記よりご登録ください。
         </p>
+
+        {/* 優先案内登録への直通CTA */}
+        <div style={{ marginBottom: 64 }}>
+          <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "20px 48px",
+            background: "linear-gradient(135deg, var(--terracotta), #e05e36)",
+            color: "var(--paper)",
+            textDecoration: "none",
+            borderRadius: 999,
+            fontFamily: "var(--font-sans)",
+            fontSize: 16,
+            fontWeight: 600,
+            letterSpacing: "0.06em",
+            boxShadow: "0 20px 40px -15px rgba(196, 117, 74, 0.5)",
+            border: "1px solid var(--terracotta)",
+          }}>
+            キャンセル待ち＆2期優先案内に登録する <span style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>→</span>
+          </Link>
+        </div>
+
+        {/* 第1期 募集要項（参考情報） */}
+        <div style={{ borderTop: "1px solid rgba(245, 239, 228, 0.15)", paddingTop: 48, marginTop: 40 }}>
+          <div style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: 18,
+            fontWeight: 600,
+            color: "rgba(245, 239, 228, 0.9)",
+            marginBottom: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 16,
+          }}>
+            <span style={{ width: 24, height: 1, background: "rgba(245, 239, 228, 0.3)" }} />
+            第1期 募集要項（参考情報）
+            <span style={{ width: 24, height: 1, background: "rgba(245, 239, 228, 0.3)" }} />
+          </div>
+
+          <div style={{ opacity: 0.8 }}>
 
         {/* Specs grid */}
         <div className="resp-grid-4-2" style={{
@@ -198,8 +258,11 @@ export default async function Entry() {
           </div>
         </div>
 
+          </div>
+        </div>
+
         {/* 残り枠数 / 定員満了 */}
-        <div style={{ marginBottom: 40 }}>
+        <div style={{ marginBottom: 40, marginTop: 64 }}>
           {/* 残り枠数 / 定員満了 */}
           {remaining !== null && (
             remaining === 0 ? (
