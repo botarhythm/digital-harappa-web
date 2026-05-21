@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const photos = [
   "/images/cohort00-event-1.jpg",
   "/images/cohort00-event-3.jpg",
@@ -60,24 +58,6 @@ export default function SceneStrip() {
               }} />
             </figure>
           ))}
-        </div>
-
-        <div style={{ marginTop: 40 }}>
-          <Link href="#apply" style={{
-            display: "inline-flex", alignItems: "center", gap: 10,
-            padding: "16px 28px",
-            background: "var(--sea-deep)",
-            color: "var(--paper)",
-            textDecoration: "none",
-            borderRadius: 999,
-            fontFamily: "var(--font-sans)",
-            fontSize: 14,
-            fontWeight: 500,
-            letterSpacing: "0.04em",
-            border: "1px solid var(--sea-deep)",
-          }}>
-            第1期にエントリー <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
-          </Link>
         </div>
       </div>
     </section>

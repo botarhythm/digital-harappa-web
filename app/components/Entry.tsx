@@ -22,6 +22,9 @@ const specs: { label: string; val: string; sub: string }[] = [
   { label: "Capacity",     val: "定員 15名",       sub: "最少催行：6名\n審査あり" },
 ];
 
+// 第2期開催時に true へ変更すると、残り枠数表示と動的CTAが復活します。
+const SHOW_REMAINING_SECTION = false;
+
 const conditions = [
   "AIを使って仲間と楽しみながらものづくりをやってみたい方",
   "日常的にAIを触っている方（バイブコーディングの経験は不問）",
@@ -31,7 +34,7 @@ const conditions = [
 ];
 
 export default async function Entry() {
-  const remaining = await getRemainingSeats();
+  const remaining = SHOW_REMAINING_SECTION ? await getRemainingSeats() : null;
   return (
     <section id="apply" className="resp-section" style={{
       background: "var(--sea-deep)",
@@ -261,65 +264,68 @@ export default async function Entry() {
           </div>
         </div>
 
-        {/* 残り枠数 / 定員満了 */}
-        <div style={{ marginBottom: 40, marginTop: 64 }}>
-          {/* 残り枠数 / 定員満了 */}
-          {remaining !== null && (
-            remaining === 0 ? (
-              <div style={{
-                display: "inline-block",
-                marginTop: 20,
-                padding: "10px 28px",
-                background: "rgba(180, 60, 40, 0.25)",
-                border: "1px solid rgba(220,100,80,0.6)",
-                borderRadius: 999,
-              }}>
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgb(255,160,140)", fontWeight: 600 }}>定員に達しました</span>
+        {SHOW_REMAINING_SECTION && (
+          <>
+            {/* 残り枠数 / 定員満了 */}
+            <div style={{ marginBottom: 40, marginTop: 64 }}>
+              {remaining !== null && (
+                remaining === 0 ? (
+                  <div style={{
+                    display: "inline-block",
+                    marginTop: 20,
+                    padding: "10px 28px",
+                    background: "rgba(180, 60, 40, 0.25)",
+                    border: "1px solid rgba(220,100,80,0.6)",
+                    borderRadius: 999,
+                  }}>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "rgb(255,160,140)", fontWeight: 600 }}>定員に達しました</span>
+                  </div>
+                ) : (
+                  <div style={{
+                    display: "inline-block",
+                    marginTop: 20,
+                    padding: "10px 28px",
+                    background: remaining <= 3 ? "rgba(180, 60, 40, 0.25)" : "rgba(245,239,228,0.1)",
+                    border: `1px solid ${remaining <= 3 ? "rgba(220,100,80,0.6)" : "rgba(245,239,228,0.25)"}`,
+                    borderRadius: 999,
+                  }}>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginRight: 8 }}>残り</span>
+                    <span style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 600, color: remaining <= 3 ? "rgb(255,160,140)" : "var(--paper)" }}>{remaining}</span>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginLeft: 6 }}>名</span>
+                  </div>
+                )
+              )}
+            </div>
+
+            {remaining === 0 ? (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+                <p style={{ fontSize: 14, color: "rgba(245,239,228,0.65)", margin: 0, lineHeight: 1.8 }}>
+                  現在のお申し込みはキャンセル待ち・第2期のお知らせ希望となります。
+                </p>
+                <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
+                  display: "inline-flex", alignItems: "center", gap: 10,
+                  padding: "18px 36px",
+                  background: "transparent", color: "var(--paper)",
+                  textDecoration: "none", borderRadius: 999,
+                  fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
+                  letterSpacing: "0.04em", border: "1px solid rgba(245,239,228,0.5)",
+                }}>
+                  キャンセル待ち・第2期のお知らせ希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+                </Link>
               </div>
             ) : (
-              <div style={{
-                display: "inline-block",
-                marginTop: 20,
-                padding: "10px 28px",
-                background: remaining <= 3 ? "rgba(180, 60, 40, 0.25)" : "rgba(245,239,228,0.1)",
-                border: `1px solid ${remaining <= 3 ? "rgba(220,100,80,0.6)" : "rgba(245,239,228,0.25)"}`,
-                borderRadius: 999,
+              <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
+                display: "inline-flex", alignItems: "center", gap: 10,
+                padding: "18px 36px",
+                background: "var(--terracotta)", color: "var(--paper)",
+                textDecoration: "none", borderRadius: 999,
+                fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
+                letterSpacing: "0.04em", border: "1px solid var(--terracotta)",
               }}>
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginRight: 8 }}>残り</span>
-                <span style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 600, color: remaining <= 3 ? "rgb(255,160,140)" : "var(--paper)" }}>{remaining}</span>
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "rgba(245,239,228,0.7)", marginLeft: 6 }}>名</span>
-              </div>
-            )
-          )}
-        </div>
-
-        {remaining === 0 ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-            <p style={{ fontSize: 14, color: "rgba(245,239,228,0.65)", margin: 0, lineHeight: 1.8 }}>
-              現在のお申し込みはキャンセル待ち・第2期のお知らせ希望となります。
-            </p>
-            <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
-              display: "inline-flex", alignItems: "center", gap: 10,
-              padding: "18px 36px",
-              background: "transparent", color: "var(--paper)",
-              textDecoration: "none", borderRadius: 999,
-              fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
-              letterSpacing: "0.04em", border: "1px solid rgba(245,239,228,0.5)",
-            }}>
-              キャンセル待ち・第2期のお知らせ希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
-            </Link>
-          </div>
-        ) : (
-          <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
-            display: "inline-flex", alignItems: "center", gap: 10,
-            padding: "18px 36px",
-            background: "var(--terracotta)", color: "var(--paper)",
-            textDecoration: "none", borderRadius: 999,
-            fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
-            letterSpacing: "0.04em", border: "1px solid var(--terracotta)",
-          }}>
-            キャンセル待ち・第2期のお知らせ希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
-          </Link>
+                キャンセル待ち・第2期のお知らせ希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+              </Link>
+            )}
+          </>
         )}
       </div>
     </section>
