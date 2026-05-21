@@ -198,12 +198,8 @@ export default async function Entry() {
           </div>
         </div>
 
-        {/* 締め切り */}
+        {/* 残り枠数 / 定員満了 */}
         <div style={{ marginBottom: 40 }}>
-          <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", letterSpacing: "0.1em", fontFamily: "var(--font-sans)", marginBottom: 6 }}>申し込み締め切り日</div>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--paper)" }}>2026年5月31日（日）23:59</div>
-          <div style={{ fontSize: 12, color: "rgba(245,239,228,0.5)", marginTop: 8 }}>※定員に達し次第締め切ります。</div>
-
           {/* 残り枠数 / 定員満了 */}
           {remaining !== null && (
             remaining === 0 ? (
@@ -239,7 +235,7 @@ export default async function Entry() {
             <p style={{ fontSize: 14, color: "rgba(245,239,228,0.65)", margin: 0, lineHeight: 1.8 }}>
               現在のお申し込みはキャンセル待ち・第2期のお知らせ希望となります。
             </p>
-            <Link href="https://forms.gle/RSxsV6CvD5mVPXu19" target="_blank" rel="noopener" style={{
+            <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
               display: "inline-flex", alignItems: "center", gap: 10,
               padding: "18px 36px",
               background: "transparent", color: "var(--paper)",
@@ -251,7 +247,7 @@ export default async function Entry() {
             </Link>
           </div>
         ) : (
-          <Link href="https://docs.google.com/forms/d/e/1FAIpQLSe_N2uFJUFDDP3bTSLfcROfxKXtFaWV4ip_nHlr4Qxq2BpPRA/viewform?usp=dialog" target="_blank" rel="noopener" style={{
+          <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfwEmw1Cy6dneceC_bCtc6RvYdbI8x8mWVnUtNE5qgIOJb1pQ/viewform" target="_blank" rel="noopener" style={{
             display: "inline-flex", alignItems: "center", gap: 10,
             padding: "18px 36px",
             background: "var(--terracotta)", color: "var(--paper)",
@@ -259,7 +255,7 @@ export default async function Entry() {
             fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500,
             letterSpacing: "0.04em", border: "1px solid var(--terracotta)",
           }}>
-            第1期にエントリーする <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+            キャンセル待ち・第2期のお知らせ希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
           </Link>
         )}
       </div>

@@ -30,7 +30,6 @@ export default function Footer() {
             <div style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 13, color: "var(--terracotta)", marginBottom: 14 }}>Connect</div>
             <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
               {[
-                ["https://forms.gle/NyhPPVYhdAuSDBEa6", "第1期エントリー"],
                 ["https://youtube.com/channel/UCw6hUbyuco-Gnh1cck3_XDA", "YouTube"],
                 ["https://open.spotify.com/episode/2ynQFEtBOCfYoWJ9r9U8xD", "Podcast"],
               ].map(([href, label]) => (
