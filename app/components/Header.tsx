@@ -77,7 +77,7 @@ export default function Header() {
             whiteSpace: "nowrap",
             flexShrink: 0,
           }}>
-            キャンセル待ち・2期案内
+            2期案内希望
           </Link>
         </div>
       </div>

@@ -106,7 +106,7 @@ export default function Hero() {
                 letterSpacing: "0.04em",
                 border: "1px solid var(--sea-deep)",
               }}>
-                キャンセル待ち＆2期優先案内 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
+                2期優先案内希望 <span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>→</span>
               </Link>
               <Link href="#works" style={{
                 display: "inline-flex", alignItems: "center", gap: 10,
@@ -135,7 +135,7 @@ export default function Hero() {
               letterSpacing: "0.06em",
             }}>
               {[
-                { label: "NEXT COHORT", val: "第2期 / 準備中（キャンセル待ち受付中）" },
+                { label: "NEXT COHORT", val: "第2期 / 2026年9月開校（優先案内受付中）" },
                 { label: "FIELD", val: "逗子 × 南房総" },
                 { label: "DURATION", val: "1ヶ月 Sprint" },
               ].map(({ label, val }) => (
