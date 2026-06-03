@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero.png",
-        width: 1200,
-        height: 630,
+        url: "/images/cohort00-event-2.jpg",
+        width: 1620,
+        height: 1080,
         alt: "デジタル原っぱ大学",
       },
     ],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "デジタル原っぱ大学 第1期 — 思考と実装の距離をゼロにする",
     description: "「思考」と「実装」の距離を、ゼロにする。逗子と南房総をつなぐ、AIと共創する原っぱ。",
-    images: ["/images/hero.png"],
+    images: ["/images/cohort00-event-2.jpg"],
   },
   alternates: {
     canonical: siteUrl,
