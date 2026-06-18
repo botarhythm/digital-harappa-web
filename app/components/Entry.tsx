@@ -89,7 +89,7 @@ export default async function Entry() {
           現在、第2期開校時の優先案内の登録を<br className="resp-show" />受け付けております。<br />
           第2期は以下の日程を予定しております。<br />
           9/5（土） オープニングDAY＠逗子<br />
-          10/4（土） クロージングDAY＠南房総<br />
+          10/3（土） クロージングDAY＠南房総<br />
           ご希望の方は、下記よりご登録ください。
         </p>
 
