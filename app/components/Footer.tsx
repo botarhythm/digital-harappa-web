@@ -47,6 +47,11 @@ export default function Footer() {
           color: "var(--ink-soft)", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
         }}>
           <div>© 2026 Digital Harappa Daigaku. All rights reserved.</div>
+          <div>
+            <a href="/behind/" style={{ color: "var(--ink-soft)", textDecoration: "none" }}>
+              Behind Story — ふたりの原っぱ
+            </a>
+          </div>
           <div>Crafted between Zushi & Minami Boso.</div>
         </div>
       </div>
