@@ -31,6 +31,15 @@ const variants = [
     accent: "#e2231a",
     swatches: ["#111111", "#e2231a", "#888888", "#ffffff"],
   },
+  {
+    key: "d",
+    label: "D案",
+    name: "みんなの原っぱ",
+    en: "Field of Many Hands",
+    desc: "リソグラフ印刷のコミュニティ・ポスター。深い森の緑（原っぱ）を主役に、柿色のフラットインク1色をアクセント。丸ゴシックの見出し、点描＝種＝サンプリングのモチーフで「人 × 生成AI の融和」を語る。世代を超えて手を動かす、あたたかく素直な技術観。グラデーション・ガラス・装飾を排した意図的な設計。",
+    accent: "#c4471f",
+    swatches: ["#21402f", "#c4471f", "#f0a07a", "#f2f1ec"],
+  },
 ];
 
 export default function PreviewIndex() {
@@ -41,17 +50,17 @@ export default function PreviewIndex() {
           Design Direction Preview · 第2期 本募集
         </div>
         <h1 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: "clamp(32px, 4vw, 48px)", color: "var(--sea-deep)", lineHeight: 1.3, margin: "0 0 16px" }}>
-          トップページ デザイン3案
+          トップページ デザイン4案
         </h1>
         <p style={{ fontSize: 16, lineHeight: 1.9, color: "var(--ink-soft)", maxWidth: 680, marginBottom: 12 }}>
-          第1期終了後に本格始動する<strong>第2期の本募集</strong>を見据えた、全く異なる3方向のデザイン案です。
+          第1期終了後に本格始動する<strong>第2期の本募集</strong>を見据えた、全く異なる4方向のデザイン案です。
           各カードから実際のページをご覧いただけます。第1期の人物・シーン写真はダミーが入っています。
         </p>
         <p style={{ fontSize: 13, lineHeight: 1.8, color: "var(--ink-soft)", maxWidth: 680, marginBottom: 48, opacity: 0.75 }}>
           ※ これは検討用のプレビューです。本番サイト（トップページ）には反映されていません。
         </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 24 }}>
           {variants.map((v) => (
             <a key={v.key} href={`/preview/${v.key}`} style={{
               display: "flex", flexDirection: "column", textDecoration: "none",
